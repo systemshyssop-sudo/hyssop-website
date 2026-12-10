@@ -1,292 +1,280 @@
-"use client";
-
-import { useState } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/navbar";
+import GoogleReviewsSection from "@/components/GoogleReviewsSection";
+import ContactRequestForm from "@/components/ContactRequestForm";
 import ContactSection from "@/components/ContactSection";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import ChatbotWidget from "@/components/ChatbotWidget";
+import { ClientVideos, OwnershipGallery } from "./TestimonialsClient";
 
-type VideoTestimonial = {
-  type: "video";
-  src: string;
-  poster?: string;
-  title: string;
+/* =========================================================
+   TESTIMONIALS
+   Hero (image-first on mobile) → proof strip → client video
+   stories → title deed gallery with lightbox → Google reviews
+   → CTA → shared contact block.
+========================================================== */
+
+const siteUrl = "https://hyssopproperties.com";
+const title = "Client Testimonials & Title Deeds | Hyssop Properties";
+const description =
+  "Real Hyssop Properties clients receiving their title deeds. Video stories, title deed ceremonies and Google reviews from 8,600+ land buyers in Kenya and the diaspora.";
+
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: `${siteUrl}/testimonials/` },
+  openGraph: {
+    title,
+    description,
+    url: `${siteUrl}/testimonials/`,
+    siteName: "Hyssop Properties",
+    images: [{ url: `${siteUrl}/hyssop/03.jpg` }],
+    locale: "en_KE",
+    type: "website",
+  },
 };
 
+const HERO_IMAGE = "/hyssop/03.jpg";
+
+const proof = [
+  { value: "9,600+", label: "Title deeds issued" },
+  { value: "8,600+", label: "Clients served" },
+  { value: "18+", label: "Projects" },
+  { value: "9", label: "Industry awards" },
+];
+
 export default function TestimonialsPage() {
-  const [selectedVideo, setSelectedVideo] = useState<VideoTestimonial | null>(
-    null
-  );
-
-  const videoTestimonials: VideoTestimonial[] = [
-    {
-      type: "video",
-      src: "/hyssop/testimonials/1.mp4",
-      title: "Hyssop Properties client testimonial 1",
-    },
-    {
-      type: "video",
-      src: "/hyssop/testimonials/2.mp4",
-      poster: "/hyssop/testimonials/poster2.PNG",
-      title: "Hyssop Properties client testimonial 2",
-    },
-    {
-      type: "video",
-      src: "/hyssop/testimonials/3.mp4",
-      poster: "/hyssop/testimonials/poster3.png",
-      title: "Hyssop Properties client testimonial 3",
-    },
-    {
-      type: "video",
-      src: "/hyssop/testimonials/4.mp4",
-      poster: "/hyssop/testimonials/poster4.PNG",
-      title: "Hyssop Properties client testimonial 4",
-    },
-    {
-      type: "video",
-      src: "/hyssop/testimonials/5.mp4",
-      poster: "/hyssop/testimonials/poster5.png",
-      title: "Hyssop Properties client testimonial 5",
-    },
-    {
-      type: "video",
-      src: "/hyssop/testimonials/6.mp4",
-      title: "Hyssop Properties client testimonial 6",
-    },
-    {
-      type: "video",
-      src: "/hyssop/testimonials/7.mp4",
-      poster: "/hyssop/testimonials/poster7.PNG",
-      title: "Hyssop Properties client testimonial 7",
-    },
-  ];
-
-  const images = [
-    "1.png",
-    "02.png",
-    "3.png",
-    "4.jpg",
-    "5.jpg",
-    "6.jpg",
-    "7.jpg",
-    "80.png",
-    "9.png",
-    "10.png",
-    "11.png",
-    "12.png",
-    "13.png",
-    "14.png",
-    "15.jpg",
-    "16.png",
-  ];
-
   return (
-    <main className="min-h-screen bg-[#f7f8fa] text-[#0b1f52]">
+    <main className="min-h-screen bg-white text-[#0b1f52]">
       <Navbar />
+      <Hero />
+      <ProofStrip />
 
-      {/* HERO SECTION - MOBILE */}
-      <section className="bg-[#0b1f52] text-white lg:hidden">
-        <div className="px-6 pt-8 pb-7">
-          <div className="mb-5 inline-flex rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-[#0b1f52] shadow-sm">
-            Title Deed Ceremony
-          </div>
-
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#8cc63f]">
-            Real clients. Real ownership.
-          </p>
-
-          <h1 className="text-3xl font-bold leading-tight text-white">
-            Celebrating verified land ownership and title deed delivery.
-          </h1>
-        </div>
-
-        <div className="relative h-[320px] w-full overflow-hidden bg-[#e9edf3]">
-          <Image
-            src="/hyssop/03.jpg"
-            alt="Hyssop Properties title deed ceremony in Kenya"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
+      {/* CLIENT VOICES */}
+      <section className="bg-white px-6 py-16 sm:px-8 lg:px-12 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading
+            eyebrow="Client voices"
+            title="Hear it from the people who own the land."
+            text="First-time buyers and diaspora clients on buying land with Hyssop, completing the paperwork and receiving their title deeds."
           />
+          <ClientVideos />
         </div>
       </section>
 
-      {/* HERO SECTION - DESKTOP */}
+      {/* OWNERSHIP MOMENTS */}
       <section
-        className="relative hidden w-full overflow-hidden bg-[#e9edf3] lg:block"
-        style={{ height: "46vh", minHeight: "360px" }}
+        id="title-deeds"
+        className="scroll-mt-24 bg-[#f7f9fc] px-6 py-16 sm:px-8 lg:px-12 lg:py-24"
       >
-        <Image
-          src="/hyssop/03.jpg"
-          alt="Hyssop Properties title deed ceremony in Kenya"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center lg:object-[center_45%]"
-        />
-
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent" />
-
-        <div className="absolute bottom-24 left-6 right-6 z-10 max-w-[820px]">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#8cc63f]">
-            Real clients. Real ownership.
-          </p>
-
-          <h1 className="text-3xl font-bold leading-[1.08] text-white sm:text-4xl lg:text-5xl">
-            Celebrating verified land ownership and title deed delivery.
-          </h1>
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading
+            eyebrow="Ownership moments"
+            title="Title deeds, handovers and completed journeys."
+            text="Every photo is a client who trusted the process, completed a purchase and left with proof of ownership."
+          />
+          <OwnershipGallery />
         </div>
       </section>
 
-      {/* INTRO CARD */}
-      <section className="relative z-10 px-6 pb-16 -mt-10 sm:-mt-12 md:-mt-14">
-        <div className="mx-auto max-w-4xl">
-          <div className="rounded-[28px] border border-[#e7ecf3] bg-white p-8 text-center shadow-[0_24px_60px_rgba(11,31,82,0.10)] sm:p-10 md:p-12">
-            <h1 className="text-3xl font-semibold tracking-tight text-[#0b1f52] sm:text-4xl md:text-5xl">
-              A record of promises fulfilled.
-            </h1>
+      <GoogleReviewsSection />
 
-            <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-[#5b6880] sm:text-lg">
-              Every title deed ceremony tells a simple story: a client trusted
-              the process, completed their land purchase, and received proof of
-              ownership. These are some of the people who have successfully
-              acquired{" "}
-              <span className="font-semibold text-[#0b1f52]">
-                verified land and property investments
-              </span>{" "}
-              through Hyssop Properties.
+      {/* CTA */}
+      <section className="px-6 py-14 sm:px-8 lg:px-12 lg:py-20">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[28px] bg-[#0b1f52] px-7 py-12 text-white sm:px-12 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:px-16 lg:py-14">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#8cc63f]/15 blur-3xl"
+          />
+          <div className="relative max-w-xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8cc63f]">
+              Your turn
+            </p>
+            <h2 className="mt-3 text-[26px] font-semibold leading-tight tracking-[-0.01em] lg:text-4xl">
+              The next title deed handed over could be yours.
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-white/70 lg:text-base lg:leading-7">
+              Value-added plots with water and electricity, flexible payment
+              plans and support from first site visit to title deed.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* VIDEO TESTIMONIALS */}
-      <section className="px-4 pb-16 sm:px-6">
-        <div className="mx-auto mb-10 max-w-4xl text-center">
-          <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#8cc63f]">
-            Client voices
-          </span>
-
-          <h2 className="text-2xl font-semibold tracking-tight text-[#0b1f52] sm:text-3xl">
-            Hear from land buyers who trusted Hyssop.
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-gray-600">
-            From first-time buyers to diaspora clients, these testimonials show
-            the real experience of buying land, completing documentation, and
-            receiving title deeds with Hyssop Properties.
-          </p>
-        </div>
-
-        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {videoTestimonials.map((item, index) => (
-            <article
-              key={index}
-              className="group overflow-hidden rounded-xl bg-white shadow-md"
+          <div className="relative mt-7 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:shrink-0">
+            <Link
+              href="/properties"
+              className="inline-flex items-center justify-center rounded-full bg-[#8cc63f] px-7 py-3.5 text-sm font-bold text-[#0b1f52] transition hover:bg-[#9bd24f]"
             >
-              <div className="relative h-[180px] w-full bg-slate-200">
-                <button
-                  type="button"
-                  onClick={() => setSelectedVideo(item)}
-                  className="relative block h-full w-full"
-                >
-                  {item.poster ? (
-                    <Image
-                      src={item.poster}
-                      alt={item.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover"
-                    />
-                  ) : (
-                    <video
-                      src={item.src}
-                      muted
-                      playsInline
-                      className="h-full w-full object-cover"
-                    />
-                  )}
-
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors group-hover:bg-black/30">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#0b1f52] shadow-lg">
-                      ▶
-                    </div>
-                  </div>
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* PHOTO GALLERY */}
-      <section className="px-4 pb-24 sm:px-6">
-        <div className="mx-auto mb-10 max-w-4xl text-center">
-          <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#8cc63f]">
-            Ownership in photos
-          </span>
-
-          <h2 className="text-2xl font-semibold tracking-tight text-[#0b1f52] sm:text-3xl">
-            A culture of trust, captured.
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-gray-600">
-            These moments reflect what matters most to land buyers in Kenya:
-            clear documentation, visible progress, and the confidence that comes
-            with receiving a genuine title deed.
-          </p>
-        </div>
-
-        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-3 lg:grid-cols-4">
-          {images.map((img, i) => (
-            <div
-              key={img}
-              className="group overflow-hidden rounded-xl border border-[#e7ecf3] bg-white p-2 shadow-sm"
+              View properties
+            </Link>
+            <a
+              href="https://wa.me/254707666000?text=Hello%20Hyssop%20Properties%2C%20I%20would%20like%20to%20book%20a%20site%20visit."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-full border border-white/40 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white hover:text-[#0b1f52]"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-gray-50">
-                <Image
-                  src={`/hyssop/testimonials/${img}`}
-                  alt={`Hyssop Properties client title deed photo ${i + 1}`}
-                  fill
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                  className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <ContactSection />
-
-      {/* VIDEO MODAL */}
-      {selectedVideo && (
-        <div
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4 md:p-10"
-          onClick={() => setSelectedVideo(null)}
-        >
-          <div
-            className="relative w-full max-w-4xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedVideo(null)}
-              className="absolute -top-12 right-0 text-lg font-medium text-white hover:text-[#8cc63f]"
-            >
-              Close ×
-            </button>
-
-            <video
-              controls
-              autoPlay
-              className="max-h-[80vh] w-full rounded-xl bg-black shadow-2xl"
-            >
-              <source src={selectedVideo.src} type="video/mp4" />
-            </video>
+              Book a site visit
+            </a>
           </div>
         </div>
-      )}
+      </section>
+
+      <ContactRequestForm />
+      <ContactSection />
+      <FloatingWhatsApp />
+      <ChatbotWidget />
     </main>
+  );
+}
+
+/* =========================================================
+   HERO
+   Mobile: image first (about 42% of the screen), navy panel
+   below with a small premium H1.
+   Desktop: full-width image with the text over it.
+========================================================== */
+
+function Hero() {
+  const image = (sizes: string) => (
+    <Image
+      src={HERO_IMAGE}
+      alt="Hyssop Properties title deed ceremony in Kenya"
+      fill
+      priority
+      quality={90}
+      sizes={sizes}
+      className="object-cover object-[center_35%]"
+    />
+  );
+
+  return (
+    <section className="relative bg-[#0b1f52] text-white">
+      {/* MOBILE */}
+      <div className="lg:hidden">
+        <div className="relative h-[42svh] max-h-[360px] min-h-[250px] w-full overflow-hidden bg-[#e9edf3]">
+          {image("100vw")}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1f52]/70 via-transparent to-transparent" />
+        </div>
+
+        <div className="px-6 pb-8 pt-6">
+          <h1 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/60">
+            Client Testimonials · Hyssop Properties
+          </h1>
+          <p className="mt-3 text-[28px] font-semibold leading-[1.12] tracking-[-0.015em]">
+            Real clients.
+            <span className="block">
+              Real <span className="text-[#8cc63f]">ownership</span>.
+            </span>
+          </p>
+          <p className="mt-3 text-sm leading-6 text-white/75">
+            A record of promises kept: title deed ceremonies, handovers and the
+            clients behind them.
+          </p>
+          <a
+            href="#title-deeds"
+            className="mt-5 inline-flex items-center justify-center rounded-full bg-[#8cc63f] px-6 py-3 text-sm font-bold text-[#0b1f52]"
+          >
+            See title deed moments
+          </a>
+        </div>
+      </div>
+
+      {/* DESKTOP */}
+      <div
+        className="relative hidden w-full overflow-hidden lg:block"
+        style={{ height: "62vh", minHeight: "480px" }}
+      >
+        {image("100vw")}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#061531]/85 via-[#061531]/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#061531]/70 via-transparent to-transparent" />
+
+        <div className="absolute inset-x-0 bottom-14">
+          <div className="mx-auto max-w-7xl px-12">
+            <div className="max-w-2xl">
+              <h1 className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/70">
+                <span className="h-px w-10 bg-[#8cc63f]" aria-hidden="true" />
+                Client Testimonials · Hyssop Properties
+              </h1>
+              <p
+                className="mt-5 text-[3.4rem] font-semibold leading-[1.04] tracking-[-0.03em]"
+                style={{ textShadow: "0 4px 24px rgba(0,0,0,0.5)" }}
+              >
+                Real clients.
+                <span className="block">
+                  Real <span className="text-[#8cc63f]">ownership</span>.
+                </span>
+              </p>
+              <p className="mt-5 max-w-lg text-base leading-7 text-white/80">
+                A record of promises kept: title deed ceremonies, handovers and
+                the clients behind them.
+              </p>
+              <div className="mt-8 flex items-center gap-3">
+                <a
+                  href="#title-deeds"
+                  className="inline-flex items-center justify-center rounded-full bg-[#8cc63f] px-7 py-3.5 text-sm font-bold text-[#0b1f52] transition hover:bg-[#9bd24f]"
+                >
+                  See title deed moments
+                </a>
+                <Link
+                  href="/properties"
+                  className="inline-flex items-center justify-center rounded-full border border-white/50 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white hover:text-[#0b1f52]"
+                >
+                  View properties
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ProofStrip() {
+  return (
+    <section className="border-b border-[#e7edf4] bg-white">
+      <dl className="mx-auto grid max-w-6xl grid-cols-2 px-6 sm:px-8 lg:grid-cols-4 lg:px-12">
+        {proof.map((item, i) => (
+          <div
+            key={item.label}
+            className={`py-6 text-center lg:py-8 ${
+              i % 2 === 1 ? "border-l border-[#e7edf4]" : ""
+            } ${i >= 2 ? "border-t border-[#e7edf4] lg:border-t-0" : ""} ${
+              i === 2 ? "lg:border-l" : ""
+            }`}
+          >
+            <dd className="text-[26px] font-semibold tracking-tight text-[#0b1f52] lg:text-[32px]">
+              {item.value}
+            </dd>
+            <dt className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#65728a]">
+              {item.label}
+            </dt>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+function SectionHeading({
+  eyebrow,
+  title,
+  text,
+}: {
+  eyebrow: string;
+  title: string;
+  text: string;
+}) {
+  return (
+    <div className="mb-10 max-w-2xl lg:mb-12">
+      <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#6aa931]">
+        <span className="h-px w-8 bg-[#8cc63f]" aria-hidden="true" />
+        {eyebrow}
+      </p>
+      <h2 className="mt-3 text-[26px] font-semibold leading-tight tracking-[-0.015em] text-[#0b1f52] lg:text-[2.4rem]">
+        {title}
+      </h2>
+      <p className="mt-3 text-[15px] leading-7 text-[#5d6a84]">{text}</p>
+    </div>
   );
 }

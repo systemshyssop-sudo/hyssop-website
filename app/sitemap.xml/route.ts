@@ -6,9 +6,15 @@ const urls = [
 
   { path: "/plots-for-sale-in-nakuru", priority: "0.95", changefreq: "weekly" },
   { path: "/plots-for-sale-in-nakuru-county", priority: "0.95", changefreq: "weekly" },
+  { path: "/plots-for-sale-in-kitengela-county", priority: "0.9", changefreq: "weekly" },
 
   {
     path: "/properties/plots-for-sale-in-tumaini-nakuru",
+    priority: "0.9",
+    changefreq: "weekly",
+  },
+  {
+    path: "/properties/plots-for-sale-in-elementaita-nakuru",
     priority: "0.9",
     changefreq: "weekly",
   },
@@ -29,6 +35,11 @@ const urls = [
   },
   {
     path: "/properties/plots-for-sale-in-malindi",
+    priority: "0.85",
+    changefreq: "weekly",
+  },
+  {
+    path: "/properties/plots-for-sale-in-malindi-phase-2",
     priority: "0.85",
     changefreq: "weekly",
   },

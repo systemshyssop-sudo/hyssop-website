@@ -11,7 +11,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
 
-type DropdownKey = "about" | "properties" | "news" | null;
+type DropdownKey = "properties" | "news" | null;
 
 type DropdownPosition = {
   left: number;
@@ -22,28 +22,34 @@ type DropdownItem = {
   label: string;
   href: string;
   isChild?: boolean;
+  /* Plain <a> so /properties re-reads its ?location= filter
+     even when the visitor is already on /properties. */
+  fullReload?: boolean;
 };
 
 const dropdownItems: Record<Exclude<DropdownKey, null>, DropdownItem[]> = {
-  about: [
-    {
-      label: "About Us",
-      href: "/about?tab=about",
-    },
-    {
-      label: "Our Team",
-      href: "/about?tab=team",
-    },
-  ],
-
   properties: [
+    {
+      label: "All Properties",
+      href: "/properties",
+    },
     {
       label: "Plots for Sale in Nakuru",
       href: "/plots-for-sale-in-nakuru-county",
     },
     {
+      label: "Elementaita Estate, Nakuru",
+      href: "/properties/plots-for-sale-in-elementaita-nakuru",
+      isChild: true,
+    },
+    {
       label: "Tumaini Estate, Nakuru",
       href: "/properties/plots-for-sale-in-tumaini-nakuru",
+      isChild: true,
+    },
+    {
+      label: "NCC Commercial Centre, Nakuru",
+      href: "/plots-for-sale-in-nakuru",
       isChild: true,
     },
     {
@@ -53,15 +59,32 @@ const dropdownItems: Record<Exclude<DropdownKey, null>, DropdownItem[]> = {
     },
     {
       label: "Plots for Sale in Kitengela",
-      href: "/properties/plots-for-sale-in-kitengela",
+      href: "/plots-for-sale-in-kitengela-county",
     },
     {
-      label: "Plots for Sale in Machakos",
+      label: "Lush 4, Kitengela",
+      href: "/properties/plots-for-sale-in-kitengela",
+      isChild: true,
+    },
+    {
+      label: "Plots for Sale in Konza",
       href: "/properties/plots-for-sale-in-machakos",
     },
     {
+      // No Malindi county page yet: opens /properties filtered to Malindi.
       label: "Plots for Sale in Malindi",
+      href: "/properties?location=malindi#projects",
+      fullReload: true,
+    },
+    {
+      label: "Phase Two, 1/4 Acre",
+      href: "/properties/plots-for-sale-in-malindi-phase-2",
+      isChild: true,
+    },
+    {
+      label: "Phase One, 1 Acre",
       href: "/properties/plots-for-sale-in-malindi",
+      isChild: true,
     },
   ],
 
@@ -211,32 +234,14 @@ export default function Navbar() {
               Home
             </Link>
 
-            {/* ABOUT */}
-            <div
-              className="flex h-full items-center"
-              onMouseEnter={(event) =>
-                openDesktopDropdown("about", event)
-              }
-              onMouseLeave={scheduleCloseDropdown}
+            {/* ABOUT US (no dropdown) */}
+            <Link
+              href="/about"
+              onClick={closeAllMenus}
+              className="flex h-full items-center whitespace-nowrap transition-colors hover:text-[#7ab62f]"
             >
-              <button
-                type="button"
-                className="flex h-full items-center gap-1 transition-colors hover:text-[#7ab62f]"
-                aria-expanded={openDropdown === "about"}
-              >
-                About
-
-                <span
-                  className={`text-xs transition-transform ${
-                    openDropdown === "about"
-                      ? "rotate-180"
-                      : ""
-                  }`}
-                >
-                  ▾
-                </span>
-              </button>
-            </div>
+              About Us
+            </Link>
 
             {/* PROPERTIES */}
             <div
@@ -246,9 +251,11 @@ export default function Navbar() {
               }
               onMouseLeave={scheduleCloseDropdown}
             >
-              <button
-                type="button"
+              <Link
+                href="/properties"
+                onClick={closeAllMenus}
                 className="flex h-full items-center gap-1 transition-colors hover:text-[#7ab62f]"
+                aria-haspopup="true"
                 aria-expanded={
                   openDropdown === "properties"
                 }
@@ -264,17 +271,8 @@ export default function Navbar() {
                 >
                   ▾
                 </span>
-              </button>
+              </Link>
             </div>
-
-            {/* NCC */}
-            <Link
-              href="/plots-for-sale-in-nakuru"
-              onClick={closeAllMenus}
-              className="flex h-full items-center transition-colors hover:text-[#7ab62f]"
-            >
-              NCC Commercial Center
-            </Link>
 
             {/* DIASPORA */}
             <Link
@@ -285,22 +283,13 @@ export default function Navbar() {
               Diaspora
             </Link>
 
-            {/* CAREERS */}
-            <Link
-              href="/careers"
-              onClick={closeAllMenus}
-              className="flex h-full items-center transition-colors hover:text-[#7ab62f]"
-            >
-              Careers
-            </Link>
-
             {/* FOUNDATION */}
             <Link
               href="/foundation"
               onClick={closeAllMenus}
               className="flex h-full items-center transition-colors hover:text-[#7ab62f]"
             >
-              Foundation
+              Hyssop Foundation
             </Link>
 
             {/* TESTIMONIALS */}
@@ -319,6 +308,15 @@ export default function Navbar() {
               className="flex h-full items-center transition-colors hover:text-[#7ab62f]"
             >
               Awards
+            </Link>
+
+            {/* CAREERS */}
+            <Link
+              href="/careers"
+              onClick={closeAllMenus}
+              className="flex h-full items-center transition-colors hover:text-[#7ab62f]"
+            >
+              Careers
             </Link>
 
             {/* NEWS */}
@@ -400,60 +398,14 @@ export default function Navbar() {
                 Home
               </Link>
 
-              {/* MOBILE ABOUT */}
-              <div className="flex flex-col gap-4">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setMobileDropdown(
-                      (previous) =>
-                        previous === "mobile-about"
-                          ? null
-                          : "mobile-about"
-                    )
-                  }
-                  className="flex items-center justify-between text-lg font-medium hover:text-[#8cc63f]"
-                  aria-expanded={
-                    mobileDropdown === "mobile-about"
-                  }
-                >
-                  <span>About</span>
-
-                  <span className="text-sm">
-                    {mobileDropdown === "mobile-about"
-                      ? "▴"
-                      : "▾"}
-                  </span>
-                </button>
-
-                {mobileDropdown === "mobile-about" && (
-                  <div className="flex flex-col gap-4 border-l border-white/20 pl-4">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        goToMobileLink(
-                          "/about?tab=about"
-                        )
-                      }
-                      className="text-left text-white/80 hover:text-[#8cc63f]"
-                    >
-                      ↳ About Us
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        goToMobileLink(
-                          "/about?tab=team"
-                        )
-                      }
-                      className="text-left text-white/80 hover:text-[#8cc63f]"
-                    >
-                      ↳ Our Team
-                    </button>
-                  </div>
-                )}
-              </div>
+              {/* MOBILE ABOUT US */}
+              <Link
+                href="/about"
+                onClick={closeAllMenus}
+                className="text-lg font-medium hover:text-[#8cc63f]"
+              >
+                About Us
+              </Link>
 
               {/* MOBILE PROPERTIES */}
               <div className="flex flex-col gap-4">
@@ -490,6 +442,16 @@ export default function Navbar() {
                     <button
                       type="button"
                       onClick={() =>
+                        goToMobileLink("/properties")
+                      }
+                      className="text-left font-semibold text-white hover:text-[#8cc63f]"
+                    >
+                      ↳ All Properties
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() =>
                         goToMobileLink(
                           "/plots-for-sale-in-nakuru-county"
                         )
@@ -499,6 +461,17 @@ export default function Navbar() {
                       ↳ Plots for Sale in Nakuru
                     </button>
 
+                    <button
+                      type="button"
+                      onClick={() =>
+                        goToMobileLink(
+                          "/properties/plots-for-sale-in-elementaita-nakuru"
+                        )
+                      }
+                      className="ml-4 text-left text-white/70 hover:text-[#8cc63f]"
+                    >
+                      ↳ Elementaita Estate, Nakuru
+                    </button>
                     <button
                       type="button"
                       onClick={() =>
@@ -515,6 +488,18 @@ export default function Navbar() {
                       type="button"
                       onClick={() =>
                         goToMobileLink(
+                          "/plots-for-sale-in-nakuru"
+                        )
+                      }
+                      className="ml-4 text-left text-white/70 hover:text-[#8cc63f]"
+                    >
+                      ↳ NCC Commercial Centre, Nakuru
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        goToMobileLink(
                           "/properties/plots-for-sale-in-bahati-nakuru"
                         )
                       }
@@ -523,11 +508,12 @@ export default function Navbar() {
                       ↳ Bahati Plots, Nakuru
                     </button>
 
+
                     <button
                       type="button"
                       onClick={() =>
                         goToMobileLink(
-                          "/properties/plots-for-sale-in-kitengela"
+                          "/plots-for-sale-in-kitengela-county"
                         )
                       }
                       className="text-left text-white/80 hover:text-[#8cc63f]"
@@ -539,12 +525,49 @@ export default function Navbar() {
                       type="button"
                       onClick={() =>
                         goToMobileLink(
+                          "/properties/plots-for-sale-in-kitengela"
+                        )
+                      }
+                      className="ml-4 text-left text-white/70 hover:text-[#8cc63f]"
+                    >
+                      ↳ Lush 4, Kitengela
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        goToMobileLink(
                           "/properties/plots-for-sale-in-machakos"
                         )
                       }
                       className="text-left text-white/80 hover:text-[#8cc63f]"
                     >
-                      ↳ Plots for Sale in Machakos
+                      ↳ Plots for Sale in Konza
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        closeAllMenus();
+                        window.location.assign(
+                          "/properties?location=malindi#projects"
+                        );
+                      }}
+                      className="text-left text-white/80 hover:text-[#8cc63f]"
+                    >
+                      ↳ Plots for Sale in Malindi
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        goToMobileLink(
+                          "/properties/plots-for-sale-in-malindi-phase-2"
+                        )
+                      }
+                      className="ml-4 text-left text-white/70 hover:text-[#8cc63f]"
+                    >
+                      ↳ Phase Two, 1/4 Acre
                     </button>
 
                     <button
@@ -554,26 +577,13 @@ export default function Navbar() {
                           "/properties/plots-for-sale-in-malindi"
                         )
                       }
-                      className="text-left text-white/80 hover:text-[#8cc63f]"
+                      className="ml-4 text-left text-white/70 hover:text-[#8cc63f]"
                     >
-                      ↳ Plots for Sale in Malindi
+                      ↳ Phase One, 1 Acre
                     </button>
                   </div>
                 )}
               </div>
-
-              {/* NCC */}
-              <button
-                type="button"
-                onClick={() =>
-                  goToMobileLink(
-                    "/plots-for-sale-in-nakuru"
-                  )
-                }
-                className="w-full text-left text-lg font-medium hover:text-[#8cc63f]"
-              >
-                NCC Commercial Center
-              </button>
 
               {/* DIASPORA */}
               <Link
@@ -584,22 +594,13 @@ export default function Navbar() {
                 Diaspora
               </Link>
 
-              {/* CAREERS */}
-              <Link
-                href="/careers"
-                onClick={closeAllMenus}
-                className="text-lg font-medium hover:text-[#8cc63f]"
-              >
-                Careers
-              </Link>
-
               {/* FOUNDATION */}
               <Link
                 href="/foundation"
                 onClick={closeAllMenus}
                 className="text-lg font-medium hover:text-[#8cc63f]"
               >
-                Foundation
+                Hyssop Foundation
               </Link>
 
               {/* TESTIMONIALS */}
@@ -618,6 +619,15 @@ export default function Navbar() {
                 className="text-lg font-medium hover:text-[#8cc63f]"
               >
                 Awards
+              </Link>
+
+              {/* CAREERS */}
+              <Link
+                href="/careers"
+                onClick={closeAllMenus}
+                className="text-lg font-medium hover:text-[#8cc63f]"
+              >
+                Careers
               </Link>
 
               {/* MOBILE NEWS */}
@@ -715,24 +725,46 @@ export default function Navbar() {
               openDropdown === "properties"
                 ? 320
                 : 224,
+            /* Never taller than the screen: compact rows fit all
+               13 Properties links; scrolls only on very short screens. */
+            maxHeight: `calc(100vh - ${dropdownPosition.top + 12}px)`,
+            overflowY: "auto",
             zIndex: 2147483001,
           }}
         >
-          {dropdownItems[openDropdown].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`px-4 py-3 hover:bg-gray-50 hover:text-[#7ab62f] ${
-                item.isChild
-                  ? "pl-8 text-[#0b1f52]/75"
-                  : ""
-              }`}
-              onClick={closeAllMenus}
-            >
-              {item.isChild ? "↳ " : ""}
-              {item.label}
-            </Link>
-          ))}
+          {dropdownItems[openDropdown].map((item) => {
+            const className = `px-4 py-1.5 hover:bg-gray-50 hover:text-[#7ab62f] ${
+              item.isChild
+                ? "pl-8 text-[#0b1f52]/75"
+                : ""
+            }`;
+            const label = (
+              <>
+                {item.isChild ? "↳ " : ""}
+                {item.label}
+              </>
+            );
+
+            return item.fullReload ? (
+              <a
+                key={item.href}
+                href={item.href}
+                className={className}
+                onClick={closeAllMenus}
+              >
+                {label}
+              </a>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={className}
+                onClick={closeAllMenus}
+              >
+                {label}
+              </Link>
+            );
+          })}
         </div>
       )}
     </>

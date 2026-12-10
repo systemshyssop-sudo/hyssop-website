@@ -20,77 +20,24 @@ export default function ContactSection({
   phoneNumber?: string;
 }) {
   const quickLinksLeft = [
-    {
-      label: "Home",
-      href: "/",
-    },
-    {
-      label: "About Us",
-      href: "/about?tab=about",
-    },
-    {
-      label: "Properties",
-      href: "/properties",
-    },
-    {
-      label: "NCC Commercial Center",
-      href: "/plots-for-sale-in-nakuru",
-    },
-    {
-      label: "Plots for Sale in Nakuru",
-      href: "/plots-for-sale-in-nakuru-county",
-    },
-    {
-      label: "Tumaini Estate, Nakuru",
-      href: "/properties/plots-for-sale-in-tumaini-nakuru",
-    },
-    {
-      label: "Bahati Plots, Nakuru",
-      href: "/properties/plots-for-sale-in-bahati-nakuru",
-    },
+    { label: "Home", href: "/" },
+    { label: "About Us", href: "/about" },
+    { label: "Diaspora", href: "/diaspora" },
+    { label: "Hyssop Foundation", href: "/foundation" },
+    { label: "Testimonials", href: "/testimonials" },
+    { label: "Awards", href: "/awards" },
+    { label: "Careers", href: "/careers" },
   ];
 
   const quickLinksRight = [
-    {
-      label: "Plots for Sale in Kitengela",
-      href: "/properties/plots-for-sale-in-kitengela",
-    },
-    {
-      label: "Plots for Sale in Machakos",
-      href: "/properties/plots-for-sale-in-machakos",
-    },
-    {
-      label: "Plots for Sale in Malindi",
-      href: "/properties/plots-for-sale-in-malindi",
-    },
-    {
-      label: "Diaspora",
-      href: "/diaspora",
-    },
-    {
-      label: "Careers",
-      href: "/careers",
-    },
-    {
-      label: "Foundation",
-      href: "/foundation",
-    },
-    {
-      label: "Testimonials",
-      href: "/testimonials",
-    },
-    {
-      label: "Awards",
-      href: "/awards",
-    },
-    {
-      label: "Events",
-      href: "/news?tab=events",
-    },
-    {
-      label: "Blog",
-      href: "/news?tab=blogs",
-    },
+    { label: "Properties", href: "/properties" },
+    { label: "Properties in Nakuru", href: "/plots-for-sale-in-nakuru-county" },
+    { label: "Properties in Kitengela", href: "/plots-for-sale-in-kitengela-county" },
+    { label: "Properties in Konza", href: "/properties/plots-for-sale-in-machakos" },
+    { label: "Properties in Malindi", href: "/properties?location=malindi#projects" },
+    { label: "NCC Commercial Center", href: "/plots-for-sale-in-nakuru" },
+    { label: "Past Projects", href: "/properties#sold-out" },
+    { label: "News", href: "/news" },
   ];
 
   const offices = [

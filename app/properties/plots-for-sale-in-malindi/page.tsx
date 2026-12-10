@@ -28,7 +28,7 @@ export default function MalindiPage() {
     message: "",
   });
 
-  const projectName = "Hyssop Acres – Malindi";
+  const projectName = "Hyssop Acres Phase One – Malindi";
   const heroSrc = `${base}/malindi-hero.jpg`;
   const droneThumbSrc = `${base}/location.jpg`;
   const droneVideoSrc = `${base}/Drone2.mp4`;
@@ -54,6 +54,8 @@ Name: ${formData.name}
 Phone: ${formData.phone}
 Preferred Day: ${formData.preferredDay || "Not specified"}
 Project of Interest: ${projectName}
+Price: KSh 400,000 per acre
+Payment Plan: KSh 100,000 deposit, KSh 300,000 balance within 3 months
 Message: ${
       formData.message ||
       "I would like more information and site visit assistance."
@@ -79,18 +81,18 @@ Message: ${
             </div>
 
             <h1 className="text-3xl font-bold leading-tight text-white">
-              Acreage for sale in Malindi with long-term value
+              1 Acre Land for Sale in Malindi – Hyssop Acres Phase One
             </h1>
 
             <p className="mt-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#8cc63f]">
-              Hyssop Acres · Malindi
+              Hyssop Acres Phase One · Malindi
             </p>
           </div>
 
           <div className="relative h-[320px] w-full overflow-hidden bg-[#e9edf3]">
             <Image
               src={heroSrc}
-              alt="Hyssop Acres land for sale in Malindi"
+              alt="Hyssop Acres Phase One, 1 acre land for sale in Malindi"
               fill
               priority
               quality={90}
@@ -112,7 +114,7 @@ Message: ${
         >
           <Image
             src={heroSrc}
-            alt="Hyssop Acres land for sale in Malindi"
+            alt="Hyssop Acres Phase One, 1 acre land for sale in Malindi"
             fill
             priority
             quality={90}
@@ -152,7 +154,7 @@ Message: ${
                 textShadow: "0 4px 24px rgba(0,0,0,0.7)",
               }}
             >
-              Acreage for sale in Malindi with long-term value
+              1 Acre Land for Sale in Malindi – Hyssop Acres Phase One
             </h1>
 
             <p
@@ -161,7 +163,7 @@ Message: ${
                 textShadow: "0 2px 12px rgba(0,0,0,0.55)",
               }}
             >
-              Hyssop Acres · Malindi
+              Hyssop Acres Phase One · Malindi
             </p>
           </div>
         </section>
@@ -176,29 +178,35 @@ Message: ${
             </p>
 
             <h2 className="text-3xl font-bold sm:text-4xl">
-              Hyssop Acres – Malindi
+              Hyssop Acres Phase One – Malindi
             </h2>
 
             <div className="mt-6 rounded-[1.5rem] bg-[#0b1f52] p-6 text-white">
               <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#8cc63f]">
-                Starting Price
+                Price
               </p>
               <p className="text-4xl font-bold">KSh 400,000</p>
-              <p className="mt-1 text-sm text-white/75">Per acre</p>
+              <p className="mt-1 text-sm text-white/75">
+                Per acre · KSh 100,000 deposit, balance within 3 months
+              </p>
             </div>
 
             <p className="mt-6 text-base leading-8 text-gray-600">
-              Hyssop Acres offers well-positioned acreage in Malindi for buyers
-              looking for more than a standard plot. The project is suitable for
-              long-term land banking, agribusiness, farming, family legacy
-              ownership, and coastal land investment in Kilifi County.
+              This is a full acre on the Salagate Bypass for KSh 400,000, the
+              largest land for the least money in the portfolio. It has ready
+              title deeds, electricity on site, cleared plots and boundary
+              markers, and sits 400 metres from tarmac, minutes from Malindi
+              Town and near Malindi Airport and the beach. You start with KSh
+              100,000 and pay the KSh 300,000 balance within 3 months, then use
+              it for settlement, a holiday home, an Airbnb, farming or land
+              banking.
             </p>
 
             <div className="mt-7 grid grid-cols-2 gap-3">
               <Fact label="Land Size" value="1 Acre" />
-              <Fact label="Location" value="Malindi" />
-              <Fact label="Distance" value="30 mins to town" />
-              <Fact label="Payment" value="Flexible Plans" />
+              <Fact label="Location" value="Salagate Bypass, Malindi" />
+              <Fact label="Distance" value="400 m from tarmac" />
+              <Fact label="Deposit" value="KSh 100,000" />
             </div>
 
             <div className="mt-8 flex flex-wrap gap-4">
@@ -225,15 +233,15 @@ Message: ${
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-3">
           <InfoCard
             title="Location Intelligence"
-            text="Located in Malindi, Kilifi County, approximately 30 minutes from Malindi Town, along Salagate Bypass on the A2 Malindi to Voi road."
+            text="On the Salagate Bypass in Malindi, Kilifi County, 400 metres from tarmac and minutes from Malindi Town, near Malindi Airport and the beach."
           />
           <InfoCard
             title="Investment Position"
-            text="A strong option for buyers looking for land for sale in Malindi, coastal acreage, agribusiness land, or long-term land banking."
+            text="A full acre for family settlement, a holiday home, an Airbnb, farming or land banking near Malindi's tourism zone."
           />
           <InfoCard
             title="Ownership Confidence"
-            text="Large 1 acre ownership units with ready title deeds, flexible installment options, fencing, and internal access roads."
+            text="Large 1 acre units with ready title deeds, water and electricity on site, cleared plots and boundary markers."
           />
         </div>
       </section>
@@ -243,27 +251,25 @@ Message: ${
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
           <div>
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-[#7ab62f]">
-              Why Malindi
+              Why Hyssop Acres Phase One
             </p>
 
             <h2 className="text-3xl font-bold sm:text-4xl">
-              Acreage ownership with real agricultural potential and long-term
-              coastal upside.
+              A full acre on the Coast, with room to farm, build or hold.
             </h2>
 
             <p className="mt-6 text-base leading-8 text-gray-600">
-              Hyssop Acres – Malindi is designed for buyers who want more land,
-              more utility, and more room for wealth creation over time. Set
-              within Malindi’s wider growth corridor, the project offers
-              fertile, arable acreage that can support both strategic holding
-              and productive use.
+              Hyssop Acres Phase One is for buyers who want more land, more
+              utility, and more room for wealth creation over time. A full acre
+              on the Salagate Bypass gives you space to farm, settle, build a
+              holiday home or an Airbnb, minutes from Malindi Town and close to
+              Malindi Airport and the beach.
             </p>
 
             <p className="mt-4 text-base leading-8 text-gray-600">
-              For buyers comparing plots for sale in Malindi or larger acreage
-              opportunities at the Coast, this project offers a different kind
-              of value: space, access, ready title deeds, and the flexibility to
-              farm, hold, develop gradually, or build a family land asset.
+              The plots are cleared and marked, electricity is on site, and
+              title deeds are ready. Pay KSh 100,000 to secure your acre and
+              the KSh 300,000 balance within 3 months.
             </p>
           </div>
 
@@ -271,12 +277,12 @@ Message: ${
             type="button"
             onClick={() => setVideoOpen(true)}
             className="group relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-white text-left shadow-[0_24px_70px_rgba(11,31,82,0.12)]"
-            aria-label="Play Hyssop Acres Malindi aerial video"
+            aria-label="Play Hyssop Acres Phase One Malindi aerial video"
           >
             <Image
               src={droneThumbSrc}
               quality={90}
-              alt="Hyssop Acres Malindi aerial video preview"
+              alt="Hyssop Acres Phase One Malindi aerial video preview"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover transition duration-700 group-hover:scale-105"
@@ -305,17 +311,17 @@ Message: ${
               Key Features
             </p>
             <h2 className="text-3xl font-bold sm:text-4xl">
-              Built for scale, usability, and confident long-term ownership
+              The most land for your money in the Hyssop portfolio
             </h2>
           </div>
 
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            <FeatureCard text="Large 1 acre ownership units in Malindi" />
-            <FeatureCard text="Fertile, arable land ideal for farming and agribusiness" />
-            <FeatureCard text="Only 400 meters from tarmac access" />
-            <FeatureCard text="Fully fenced project with internal access roads" />
-            <FeatureCard text="Already subdivided and structured for ownership" />
-            <FeatureCard text="Ready title deeds with flexible installment options" />
+            <FeatureCard text="Large 1 acre plots on the Salagate Bypass, Malindi" />
+            <FeatureCard text="KSh 100,000 deposit, KSh 300,000 balance within 3 months" />
+            <FeatureCard text="Only 400 metres from tarmac" />
+            <FeatureCard text="Water and electricity on site, cleared plots and boundary markers" />
+            <FeatureCard text="Near Malindi Airport, Malindi Beach and the tourism zone" />
+            <FeatureCard text="Ready title deeds" />
           </div>
         </div>
       </section>
@@ -334,9 +340,9 @@ Message: ${
 
             <p className="mt-5 text-base leading-8 text-gray-600">
               Send your details directly to our team on WhatsApp. The project of
-              interest is already set to Hyssop Acres – Malindi, and our team can
-              guide you on location, pricing, payment plans, site visits, and
-              title deed verification.
+              interest is already set to Hyssop Acres Phase One – Malindi, and
+              our team can guide you on location, pricing, payment plans, site
+              visits, and title deed verification.
             </p>
           </div>
 
@@ -443,8 +449,8 @@ Message: ${
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-gray-600">
-              View the land scale, surrounding environment, and access profile
-              of Hyssop Acres – Malindi more closely.
+              View the plots, surrounding environment, and access profile of
+              Hyssop Acres Phase One – Malindi more closely.
             </p>
           </div>
 
@@ -460,7 +466,7 @@ Message: ${
                   <Image
                     src={src}
                     quality={90}
-                    alt={`Hyssop Acres Malindi gallery image ${index + 1}`}
+                    alt={`Hyssop Acres Phase One, Salagate Bypass, Malindi, photo ${index + 1}`}
                     fill
                     sizes="(max-width: 768px) 50vw, 33vw"
                     className="object-cover transition duration-700 group-hover:scale-105"
@@ -529,10 +535,12 @@ Message: ${
             </button>
 
             <div className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-black">
-              <img
+              <Image
                 src={selectedImage}
-                alt="Hyssop Acres Malindi enlarged view"
-                className="absolute inset-0 h-full w-full object-contain"
+                alt="Hyssop Acres Phase One Malindi enlarged view"
+                fill
+                sizes="100vw"
+                className="object-contain"
               />
             </div>
           </div>

@@ -54,6 +54,8 @@ Name: ${formData.name}
 Phone: ${formData.phone}
 Preferred Day: ${formData.preferredDay || "Not specified"}
 Project of Interest: ${projectName}
+Price: KSh 449,000
+Payment Plan: KSh 150,000 deposit, KSh 299,000 balance within 6 months
 Message: ${
       formData.message ||
       "I would like more information and site visit assistance."
@@ -79,7 +81,7 @@ Message: ${
             </div>
 
             <h1 className="text-3xl font-bold leading-tight text-white">
-              Affordable 50 x 100 plots in Bahati, Nakuru
+              50x100 Plots for Sale in Bahati, Nakuru – Bahati Greens
             </h1>
 
             <p className="mt-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#8cc63f]">
@@ -152,7 +154,7 @@ Message: ${
                 textShadow: "0 4px 24px rgba(0,0,0,0.7)",
               }}
             >
-              Affordable 50 x 100 plots in Bahati, Nakuru
+              50x100 Plots for Sale in Bahati, Nakuru – Bahati Greens
             </h1>
 
             <p
@@ -183,22 +185,28 @@ Message: ${
               <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#8cc63f]">
                 Starting Price
               </p>
-              <p className="text-4xl font-bold">KSh 399,000</p>
-              <p className="mt-1 text-sm text-white/75">Per 50 x 100 plot</p>
+              <p className="text-4xl font-bold">KSh 449,000</p>
+              <p className="mt-1 text-sm text-white/75">
+                Per 50 x 100 plot · KSh 150,000 deposit, balance within 6 months
+              </p>
             </div>
 
             <p className="mt-6 text-base leading-8 text-gray-600">
-              Bahati Greens offers affordable land in Bahati, Nakuru for buyers
-              who want a practical entry into property ownership. The project
-              combines peaceful living, farming potential, and long-term value
-              in one of Nakuru County’s promising growth locations.
+              Bahati Greens is the lowest-priced Nakuru project in the portfolio
+              at KSh 449,000 for a 50x100 plot with ready title deeds. It sits
+              about 3 km past Bahati Police Station, 20 to 25 minutes from the
+              CBD, with water and electricity, an access road, beaconed plots and
+              productive soil among
+              cornfields and wheat fields. You pay KSh 150,000 deposit, then the
+              KSh 299,000 balance within 6 months, and you can visit the site
+              free any day.
             </p>
 
             <div className="mt-7 grid grid-cols-2 gap-3">
               <Fact label="Plot Size" value="50 x 100" />
               <Fact label="Location" value="Bahati, Nakuru" />
-              <Fact label="Environment" value="Green Zone" />
-              <Fact label="Payment" value="Flexible Plans" />
+              <Fact label="Distance" value="20–25 mins to CBD" />
+              <Fact label="Deposit" value="KSh 150,000" />
             </div>
 
             <div className="mt-8 flex flex-wrap gap-4">
@@ -225,7 +233,7 @@ Message: ${
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-3">
           <InfoCard
             title="Location Intelligence"
-            text="Located in Bahati, Nakuru, within a green and productive area suited for peaceful living, small-scale farming, and future development."
+            text="About 3 km past Bahati Police Station, 20 to 25 minutes from Nakuru CBD, among cornfields and wheat fields."
           />
           <InfoCard
             title="Investment Position"
@@ -233,7 +241,7 @@ Message: ${
           />
           <InfoCard
             title="Ownership Confidence"
-            text="50 x 100 plots with ready title deeds, water availability, electricity access, and flexible payment options."
+            text="50 x 100 plots with ready title deeds, water and electricity, beaconed boundaries and an access road. KSh 150,000 deposit, balance within 6 months."
           />
         </div>
       </section>
@@ -257,8 +265,9 @@ Message: ${
             </p>
 
             <p className="mt-4 text-base leading-8 text-gray-600">
-              With reliable access, green surroundings, ready title deeds, and
-              flexible payment options, the project is a strong fit for first-time
+              With water, electricity, an access road, productive soil, ready
+              title deeds, and a
+              6-month payment plan, the project is a strong fit for first-time
               buyers, families, and investors comparing plots for sale in Bahati
               Nakuru.
             </p>
@@ -309,10 +318,10 @@ Message: ${
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             <FeatureCard text="50 x 100 plots in a green agricultural zone" />
             <FeatureCard text="Ideal for residential living and agribusiness" />
-            <FeatureCard text="Water availability within the project area" />
-            <FeatureCard text="Electricity access for practical development" />
-            <FeatureCard text="Peaceful environment with long-term usability" />
-            <FeatureCard text="Ready title deeds with flexible payment options" />
+            <FeatureCard text="Beaconed plots with an access road" />
+            <FeatureCard text="Water and electricity available on site" />
+            <FeatureCard text="KSh 150,000 deposit, KSh 299,000 balance within 6 months" />
+            <FeatureCard text="Ready title deeds and free site visits every day" />
           </div>
         </div>
       </section>
@@ -380,7 +389,7 @@ Message: ${
                   <option value="Weekday">Weekday</option>
                   <option value="Saturday">Saturday</option>
                   <option value="Sunday">Sunday</option>
-                  <option value="Any day">Any day</option>
+                  <option value="Any day">Any day (site visits are free daily)</option>
                 </select>
               </label>
 

@@ -6,8 +6,8 @@ import Link from "next/link";
 import Navbar from "@/components/navbar";
 import ContactSection from "@/components/ContactSection";
 
-const projectName = "NCC Commercial Plots";
-const whatsappNumber = "254723032522";
+const projectName = "NCC (Ngata Commercial Centre)";
+const whatsappNumber = "254707666000";
 
 const heroSrc = "/hyssop/ncc/1.png";
 const videoSrc = "/hyssop/ncc/video.mp4";
@@ -29,7 +29,7 @@ const galleryImages = [
   "/hyssop/ncc/8.png",
 ];
 
-export default function NCCCommercialPlotsLandingPage() {
+export default function NgataCommercialCentrePage() {
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(
     null
   );
@@ -83,6 +83,8 @@ Name: ${formData.name}
 Phone: ${formData.phone}
 Preferred Day: ${formData.preferredDay || "Not specified"}
 Project of Interest: ${projectName}
+Price: KES 2,000,000
+Payment Plan: KES 500,000 deposit, KES 1,500,000 balance within 3 months
 Message: ${
       formData.message ||
       "I would like more information and site visit assistance."
@@ -130,8 +132,8 @@ Message: ${
             </div>
 
             <h1 className="text-[2rem] font-bold leading-[1.15] text-white sm:text-[2.35rem]">
-              Own the Gateway to Nakuru: Prime Commercial &amp; Residential
-              Plots at NCC Commercial Plots
+              50x100 Plots for Sale in Ngata, Nakuru – NCC (Ngata Commercial
+              Centre)
             </h1>
 
             <p className="mt-5 text-base leading-7 text-white/85">
@@ -159,7 +161,7 @@ Message: ${
           <div className="relative h-[320px] w-full overflow-hidden bg-[#e9edf3]">
             <Image
               src={heroSrc}
-              alt="NCC Commercial Plots land for sale in Nakuru"
+              alt="NCC (Ngata Commercial Centre) plots for sale in Ngata, Nakuru"
               fill
               priority
               quality={90}
@@ -180,7 +182,7 @@ Message: ${
         >
           <Image
             src={heroSrc}
-            alt="NCC Commercial Plots land for sale in Nakuru"
+            alt="NCC (Ngata Commercial Centre) plots for sale in Ngata, Nakuru"
             fill
             priority
             quality={90}
@@ -219,8 +221,8 @@ Message: ${
                 textShadow: "0 4px 28px rgba(0,0,0,0.85)",
               }}
             >
-              Own the Gateway to Nakuru: Prime Commercial &amp; Residential
-              Plots at NCC Commercial Center
+              50x100 Plots for Sale in Ngata, Nakuru – NCC (Ngata Commercial
+              Centre)
             </h1>
 
             <p className="mt-5 max-w-3xl text-base leading-8 text-white/85">
@@ -287,16 +289,20 @@ Message: ${
           <div className="space-y-4 border-l-0 border-[#dfe8f1] text-base leading-8 text-gray-600 lg:border-l lg:pl-10">
             <p>
               Located along the growing Nakuru-Eldoret Highway corridor and
-              directly touching the Sobea-Mangu tarmac, NCC Commercial Plots
-              offer a strong position for buyers searching for land for sale in
+              directly touching the Sobea-Mangu tarmac, NCC (Ngata Commercial
+              Centre) offers a strong position for buyers searching for land for sale in
               Nakuru with practical access and development potential.
             </p>
 
             <p>
-              Whether you want road visibility for a business premise, a
-              well-positioned site for rental units, or a 50 x 100 plot to hold
-              for future appreciation, NCC Commercial Plots offer a useful
-              balance of access, ownership clarity, and growth potential.
+              NCC, the Ngata Commercial Centre, is the highest-priced plot in
+              the Hyssop portfolio, for buyers who want a Nakuru location close
+              to town rather than the outskirts. You get a 50x100 plot with
+              ready title deeds, water and electricity, graded access roads and
+              beaconed boundaries, a short drive from the CBD and close to the
+              Nakuru–Eldoret Highway. At KES 2,000,000, you pay KES 500,000
+              deposit and KES 1,500,000 within 3 months, whether you plan a
+              family home, rentals or land banking.
             </p>
           </div>
         </div>
@@ -316,7 +322,7 @@ Message: ${
             </h2>
 
             <p className="mt-6 text-base leading-8 text-gray-600">
-              NCC Commercial Plots give you a ready foundation to plan, build,
+              NCC (Ngata Commercial Centre) gives you a ready foundation to plan, build,
               invest, or secure land in a growing Nakuru corridor with clear
               title deed support.
             </p>
@@ -326,7 +332,7 @@ Message: ${
                 <span className="font-bold text-[#0b1f52]">
                   Prime Road Access:
                 </span>{" "}
-                NCC Commercial Plots are directly touching the Sobea-Mangu
+                NCC (Ngata Commercial Centre) is directly touching the Sobea-Mangu
                 tarmac and positioned near the Nakuru-Eldoret Highway, giving
                 buyers convenient access for movement, visibility, and future
                 development.
@@ -383,7 +389,7 @@ Message: ${
             </p>
 
             <h3 className="text-3xl font-bold sm:text-4xl">
-              See NCC Commercial Plots from above
+              See NCC (Ngata Commercial Centre) from above
             </h3>
 
             <p className="mt-6 text-base leading-8 text-gray-600">
@@ -395,12 +401,12 @@ Message: ${
               type="button"
               onClick={() => setVideoOpen(true)}
               className="group relative mt-8 aspect-[4/3] w-full overflow-hidden rounded-[2rem] bg-white text-left shadow-[0_24px_70px_rgba(11,31,82,0.12)]"
-              aria-label="Play NCC Commercial Plots video"
+              aria-label="Play NCC (Ngata Commercial Centre) video"
             >
               <Image
                 src={videoPosterSrc}
                 quality={90}
-                alt="NCC Commercial Plots aerial video preview"
+                alt="NCC (Ngata Commercial Centre) aerial video preview"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition duration-700 group-hover:scale-105"
@@ -471,7 +477,7 @@ Message: ${
 
             <p className="mt-4 text-base leading-8 text-gray-600">
               Send your details directly to our team on WhatsApp. The project of
-              interest is already set to NCC Commercial Plots.
+              interest is already set to NCC (Ngata Commercial Centre).
             </p>
 
             <div className="mt-7 grid gap-4 sm:grid-cols-2">
@@ -563,7 +569,7 @@ Message: ${
               Project Gallery
             </p>
             <h2 className="text-3xl font-bold sm:text-4xl">
-              Explore NCC Commercial Plots
+              Explore NCC (Ngata Commercial Centre)
             </h2>
           </div>
 
@@ -574,12 +580,12 @@ Message: ${
                 key={src}
                 onClick={() => setSelectedImageIndex(index)}
                 className="group relative aspect-[4/3] w-full overflow-hidden rounded-[1.5rem] bg-[#eef2f7] text-left shadow-sm transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-xl"
-                aria-label={`Open NCC Commercial Plots gallery image ${index + 1}`}
+                aria-label={`Open NCC (Ngata Commercial Centre) gallery image ${index + 1}`}
               >
                 <Image
                   src={src}
                   quality={90}
-                  alt={`NCC Commercial Plots in Nakuru image ${index + 1}`}
+                  alt={`NCC (Ngata Commercial Centre), Ngata, Nakuru, photo ${index + 1}`}
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover transition duration-700 ease-in-out group-hover:scale-110"
@@ -604,8 +610,8 @@ Message: ${
           </p>
 
           <h2 className="text-3xl font-bold sm:text-4xl">
-            We’ve made it easier than ever to secure your place at NCC
-            Commercial Plots.
+            We’ve made it easier than ever to secure your place at NCC (Ngata
+            Commercial Centre).
           </h2>
 
           <p className="mt-5 max-w-3xl text-base leading-8 text-white/80">
@@ -623,7 +629,7 @@ Message: ${
 
             <div className="rounded-[1.5rem] border border-[#8cc63f]/35 bg-[#8cc63f]/10 p-6 shadow-[0_18px_45px_rgba(0,0,0,0.16)]">
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8cc63f]">
-                Cash Offer
+                Price
               </p>
               <p className="text-3xl font-bold text-white">KES 2,000,000</p>
               <p className="mt-2 text-sm text-white/75">
@@ -633,11 +639,10 @@ Message: ${
 
             <div className="rounded-[1.5rem] border border-white/15 bg-white/[0.07] p-6 shadow-[0_18px_45px_rgba(0,0,0,0.16)]">
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8cc63f]">
-                Lipa Polepole
+                Payment Plan
               </p>
               <p className="text-base font-semibold leading-7 text-white">
-                Flexible installment plans available. Own your land while you
-                pay.
+                KES 500,000 deposit, then KES 1,500,000 within 3 months.
               </p>
             </div>
           </div>
@@ -658,8 +663,8 @@ Message: ${
 
             <p className="mt-6 text-base leading-8 text-gray-600">
               Whether your goal is a business premise, rental income, residential
-              development, or a long-term land investment in Nakuru, NCC
-              Commercial Plots give you the title, utilities, access, and
+              development, or a long-term land investment in Nakuru, NCC (Ngata
+              Commercial Centre) gives you the title, utilities, access, and
               location to move with confidence.
             </p>
 
@@ -781,7 +786,7 @@ Message: ${
             >
               <Image
                 src={galleryImages[selectedImageIndex]}
-                alt={`NCC Commercial Plots enlarged image ${
+                alt={`NCC (Ngata Commercial Centre) enlarged image ${
                   selectedImageIndex + 1
                 }`}
                 fill

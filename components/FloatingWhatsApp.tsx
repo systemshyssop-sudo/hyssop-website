@@ -1,34 +1,22 @@
 "use client";
 
 import { FaWhatsapp } from "react-icons/fa";
-import { usePathname } from "next/navigation";
 
-const DEFAULT_WHATSAPP_NUMBER = "254707666000";
-const NCC_WHATSAPP_NUMBER = "254723032522";
-
-const NCC_PATHS = [
-  "/plots-for-sale-in-nakuru",
-  "/plots-for-sale-in-ngata-nakuru",
-];
+/* One number on every page, per the 2026 Website Update Brief
+   (the old NCC-only number +254 723 032 522 is retired).
+   Smaller on phones so it does not cover hero text. */
+const WHATSAPP_NUMBER = "254707666000";
 
 export default function FloatingWhatsApp() {
-  const pathname = usePathname();
-
-  const isNccPage = NCC_PATHS.some((path) => pathname.startsWith(path));
-
-  const whatsappNumber = isNccPage
-    ? NCC_WHATSAPP_NUMBER
-    : DEFAULT_WHATSAPP_NUMBER;
-
   return (
     <a
-      href={`https://wa.me/${whatsappNumber}`}
+      href={`https://wa.me/${WHATSAPP_NUMBER}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed bottom-6 left-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_16px_35px_rgba(0,0,0,0.25)] transition-transform duration-300 hover:scale-105"
+      className="fixed bottom-4 left-4 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_12px_28px_rgba(0,0,0,0.22)] transition-transform duration-300 hover:scale-105 sm:bottom-6 sm:left-6 sm:h-14 sm:w-14"
     >
-      <FaWhatsapp size={24} />
+      <FaWhatsapp className="h-5 w-5 sm:h-6 sm:w-6" />
     </a>
   );
 }

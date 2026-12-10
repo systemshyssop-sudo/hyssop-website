@@ -2,12 +2,20 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/navbar";
 import ContactSection from "@/components/ContactSection";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import ChatbotWidget from "@/components/ChatbotWidget";
 
+/* =========================================================
+   KONZA RIDGE – KONZA
+   Facts, H1 and selling point from the 2026 Website Update
+   Brief (prices as supplied 25 November 2026).
+========================================================== */
+
 const base = "/hyssop/project/konza";
+const LAST_UPDATED = "25 November 2026";
 
 const galleryImages = [
   `${base}/gallery-1.png`,
@@ -28,7 +36,7 @@ export default function KonzaPage() {
     message: "",
   });
 
-  const projectName = "Konza Ridge – Malili";
+  const projectName = "Konza Ridge – Konza";
   const heroSrc = `${base}/konza-hero.png`;
   const droneThumbSrc = `${base}/drone-thumb.png`;
   const droneVideoSrc = `${base}/drone.mp4`;
@@ -79,18 +87,18 @@ Message: ${
             </div>
 
             <h1 className="text-3xl font-bold leading-tight text-white">
-              Affordable land near Konza and Mombasa Road
+              50x100 Plots for Sale Opposite Konza Technopolis – Konza Ridge
             </h1>
 
             <p className="mt-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#8cc63f]">
-              Konza Ridge · Malili
+              Konza Ridge · Konza
             </p>
           </div>
 
           <div className="relative h-[320px] w-full overflow-hidden bg-[#e9edf3]">
             <Image
               src={heroSrc}
-              alt="Konza Ridge plots for sale near Konza in Machakos"
+              alt="Konza Ridge plots for sale opposite Konza Technopolis, Konza"
               fill
               priority
               quality={90}
@@ -112,7 +120,7 @@ Message: ${
         >
           <Image
             src={heroSrc}
-            alt="Konza Ridge plots for sale near Konza in Machakos"
+            alt="Konza Ridge plots for sale opposite Konza Technopolis, Konza"
             fill
             priority
             quality={90}
@@ -143,7 +151,7 @@ Message: ${
               right: "24px",
               bottom: "28px",
               zIndex: 10,
-              maxWidth: "760px",
+              maxWidth: "860px",
             }}
           >
             <h1
@@ -152,7 +160,7 @@ Message: ${
                 textShadow: "0 4px 24px rgba(0,0,0,0.7)",
               }}
             >
-              Affordable land near Konza and Mombasa Road
+              50x100 Plots for Sale Opposite Konza Technopolis – Konza Ridge
             </h1>
 
             <p
@@ -161,7 +169,7 @@ Message: ${
                 textShadow: "0 2px 12px rgba(0,0,0,0.55)",
               }}
             >
-              Konza Ridge · Malili
+              Konza Ridge · Konza
             </p>
           </div>
         </section>
@@ -176,31 +184,40 @@ Message: ${
             </p>
 
             <h2 className="text-3xl font-bold sm:text-4xl">
-              Konza Ridge – Malili
+              Konza Ridge – Konza
             </h2>
 
             <div className="mt-6 rounded-[1.5rem] bg-[#0b1f52] p-6 text-white">
               <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#8cc63f]">
-                Starting Price
+                Price
               </p>
-              <p className="text-4xl font-bold">KSh 449,000</p>
-              <p className="mt-1 text-sm text-white/75">Per 50 x 100 plot</p>
+              <p className="text-4xl font-bold">KSh 499,000</p>
+              <p className="mt-1 text-sm text-white/75">
+                Per 50 x 100 plot · KSh 150,000 deposit, KSh 349,000 balance
+                within 6 months
+              </p>
             </div>
 
             <p className="mt-6 text-base leading-8 text-gray-600">
-              Konza Ridge offers affordable 50 x 100 plots in Malili for buyers
-              looking for land near Konza Techno City and the Nairobi–Mombasa
-              corridor. It is a practical option for early land investment, land
-              banking, and future residential plans in a growth area with ready
-              title deeds and flexible payment options.
+              Konza Ridge is directly opposite Konza Technopolis, 2.5 km off the
+              Mombasa–Nairobi Highway and near the Konza SGR Station. Each 50x100
+              plot has ready title deeds, graded access roads, beaconed
+              boundaries and open views from an elevated ridge. At KSh 499,000,
+              you pay KSh 150,000 deposit and have 6 months to clear the KSh
+              349,000 balance, so you can own land next to the Technopolis for a
+              future home, rentals or long-term holding.
             </p>
 
-            <div className="mt-7 grid grid-cols-2 gap-3">
-              <Fact label="Plot Size" value="50 x 100" />
-              <Fact label="Location" value="Malili" />
-              <Fact label="Access" value="2.5–3 km off Mombasa Road" />
-              <Fact label="Payment" value="Flexible Plans" />
+            <div className="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <Fact label="Plot Size" value="50 x 100 ft" />
+              <Fact label="Location" value="Opposite Konza Technopolis" />
+              <Fact label="Access" value="2.5 km off Mombasa Road" />
+              <Fact label="Deposit" value="KSh 150,000" />
             </div>
+
+            <p className="mt-5 text-xs text-gray-500">
+              Prices last updated {LAST_UPDATED}.
+            </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
               <a
@@ -225,16 +242,16 @@ Message: ${
       <section className="px-6 pb-20 lg:px-12">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-3">
           <InfoCard
-            title="Location Intelligence"
-            text="Located at Malili, close to Konza Techno City, approximately 2.5 to 3 km off Mombasa Road and positioned near the Nairobi–Mombasa highway corridor."
+            title="Location"
+            text="Directly opposite Konza Technopolis, 2.5 km off the Mombasa–Nairobi Highway, with the Konza SGR Station and Malili nearby."
           />
           <InfoCard
-            title="Investment Position"
-            text="A good fit for buyers looking for affordable plots in Machakos County, land near Konza, or early entry into a future-facing growth corridor."
+            title="On Site"
+            text="Graded access roads, beaconed plots and open views from an elevated ridge. Every 50x100 plot comes with a ready title deed."
           />
           <InfoCard
-            title="Ownership Confidence"
-            text="50 x 100 plots with ready title deeds, clearly demarcated plots, numbered beacons, and flexible payment options."
+            title="Payment Plan"
+            text="KSh 499,000 per plot. Pay KSh 150,000 deposit, then clear the KSh 349,000 balance within 6 months."
           />
         </div>
       </section>
@@ -248,24 +265,21 @@ Message: ${
             </p>
 
             <h2 className="text-3xl font-bold sm:text-4xl">
-              Affordable entry into one of Kenya’s most talked-about future
-              growth zones.
+              Own land next to Konza Technopolis.
             </h2>
 
             <p className="mt-6 text-base leading-8 text-gray-600">
-              Konza Ridge is designed for buyers who want to secure land before
-              the wider value curve fully forms. Located near Malili and just
-              minutes from Konza Techno City, the project offers an early
-              position in a corridor shaped by infrastructure ambition, future
-              business activity, and strong long-term visibility.
+              Konza Ridge sits directly opposite Konza Technopolis, on an
+              elevated ridge 2.5 km off the Mombasa–Nairobi Highway. The Konza
+              SGR Station and Malili are nearby, so the land is easy to reach
+              from Nairobi and Mombasa.
             </p>
 
             <p className="mt-4 text-base leading-8 text-gray-600">
-              For buyers comparing plots for sale in Machakos, Konza Ridge
-              offers a useful balance of affordability, access, documentation,
-              and future potential. With ready title deeds, clearly demarcated
-              plots, and flexible payment options, it makes it easier to enter a
-              future-facing location while the area is still building momentum.
+              Buyers choose it for land banking, a future home, rentals and
+              generational wealth. With ready title deeds, graded access roads
+              and beaconed plots, you can see exactly what you are buying before
+              you pay.
             </p>
           </div>
 
@@ -278,7 +292,7 @@ Message: ${
             <Image
               src={droneThumbSrc}
               quality={90}
-              alt="Konza Ridge Malili aerial video preview"
+              alt="Konza Ridge, Konza aerial video preview"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover transition duration-700 group-hover:scale-105"
@@ -307,17 +321,17 @@ Message: ${
               Key Features
             </p>
             <h2 className="text-3xl font-bold sm:text-4xl">
-              Structured, affordable, and positioned for the future
+              What you get at Konza Ridge
             </h2>
           </div>
 
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            <FeatureCard text="Affordable 50 x 100 plots near Konza Techno City" />
-            <FeatureCard text="Approximately 2.5 to 3 km from Mombasa Road" />
-            <FeatureCard text="Ready title deeds for confident ownership" />
-            <FeatureCard text="Clearly demarcated plots with numbered beacons" />
-            <FeatureCard text="Flexible payment plan up to 6 months" />
-            <FeatureCard text="Strong future-facing residential and investment appeal" />
+            <FeatureCard text="50x100 plots directly opposite Konza Technopolis" />
+            <FeatureCard text="2.5 km off the Mombasa–Nairobi Highway, near Konza SGR Station" />
+            <FeatureCard text="Ready title deeds" />
+            <FeatureCard text="Graded access roads and beaconed plots" />
+            <FeatureCard text="KSh 150,000 deposit, balance within 6 months" />
+            <FeatureCard text="Elevated ridge with open views" />
           </div>
         </div>
       </section>
@@ -334,9 +348,26 @@ Message: ${
             </h2>
             <p className="mt-5 text-base leading-8 text-gray-600">
               Send your details directly to our team on WhatsApp. The project of
-              interest is already set to Konza Ridge – Malili, and our team can
+              interest is already set to Konza Ridge – Konza, and our team can
               guide you on location, pricing, payment plans, site visits, and
               title deed verification.
+            </p>
+            <p className="mt-4 text-sm text-gray-500">
+              Prefer to call? Reach us on{" "}
+              <a
+                href="tel:+254707666000"
+                className="font-semibold text-[#0b1f52] underline underline-offset-4"
+              >
+                +254 707 666 000
+              </a>
+              . Looking at other areas?{" "}
+              <Link
+                href="/properties"
+                className="font-semibold text-[#0b1f52] underline underline-offset-4"
+              >
+                See all properties
+              </Link>
+              .
             </p>
           </div>
 
@@ -441,8 +472,8 @@ Message: ${
               Explore the project visually
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-gray-600">
-              View the site surroundings, access profile, and future-facing
-              setting of Konza Ridge more closely.
+              View the ridge, the access roads and the surroundings of Konza
+              Ridge more closely.
             </p>
           </div>
 
@@ -458,7 +489,7 @@ Message: ${
                   <Image
                     src={src}
                     quality={90}
-                    alt={`Konza Ridge Malili gallery image ${index + 1}`}
+                    alt={`Konza Ridge plots opposite Konza Technopolis, Konza, photo ${index + 1}`}
                     fill
                     sizes="(max-width: 768px) 50vw, 33vw"
                     className="object-cover transition duration-700 group-hover:scale-105"
@@ -529,7 +560,7 @@ Message: ${
             <div className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-black">
               <img
                 src={selectedImage}
-                alt="Konza Ridge enlarged view"
+                alt="Konza Ridge, Konza enlarged view"
                 className="absolute inset-0 h-full w-full object-contain"
               />
             </div>

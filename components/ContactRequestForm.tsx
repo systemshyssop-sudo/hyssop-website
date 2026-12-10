@@ -1,8 +1,11 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { FaEnvelope, FaPhone, FaUser } from "react-icons/fa6";
+import { FaEnvelope, FaPhone, FaWhatsapp } from "react-icons/fa6";
 
+/* Same fields and WhatsApp hand-off as before, in a compact
+   two-panel card: navy intro on the left, form on the right.
+   Stacks on phones. */
 export default function ContactRequestForm() {
   const [formData, setFormData] = useState({
     name: "",
@@ -10,6 +13,10 @@ export default function ContactRequestForm() {
     phone: "",
     message: "",
   });
+
+  function update(field: keyof typeof formData, value: string) {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -30,154 +37,128 @@ Message: ${
     );
   }
 
-  return (
-    <section className="bg-white px-6 py-24 lg:px-16">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-          {/* LEFT COPY */}
-          <div>
-            <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#8cc63f]">
-              Request a call back
-            </span>
+  const inputClass =
+    "w-full rounded-xl border border-[#e3e9f1] bg-[#f8fafc] px-4 py-2.5 text-sm text-[#0b1f52] outline-none transition placeholder:text-[#9aa6b8] focus:border-[#7ab62f] focus:bg-white focus:ring-2 focus:ring-[#8cc63f]/20";
+  const labelClass = "mb-1.5 block text-xs font-semibold text-[#0b1f52]";
+  const optional = (
+    <span className="font-normal text-[#8a96a8]"> (optional)</span>
+  );
 
-            <h2 className="text-3xl font-semibold tracking-tight text-[#0b1f52] sm:text-4xl">
+  return (
+    <section className="bg-[#f7f9fc] px-6 py-14 lg:px-16 lg:py-16">
+      <div className="mx-auto grid max-w-5xl overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_rgba(11,31,82,0.10)] ring-1 ring-[#e7edf4] md:grid-cols-[0.85fr_1.15fr]">
+        {/* INTRO */}
+        <div className="relative flex flex-col justify-between gap-8 overflow-hidden bg-[#0b1f52] px-7 py-8 text-white sm:px-9 sm:py-10">
+          <div
+            className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#8cc63f]/10"
+            aria-hidden="true"
+          />
+
+          <div className="relative">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#8cc63f]">
+              Request a call back
+            </p>
+
+            <h2 className="mt-3 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
               Want us to contact you?
             </h2>
 
-            <p className="mt-5 text-base leading-8 text-[#61708a]">
-              Share your details and our team will reach out to guide you
-              through available projects, pricing, site visits, and the land
-              ownership process.
+            <p className="mt-3 text-sm leading-6 text-white/70">
+              Leave your details and our team will guide you on projects,
+              prices, site visits and paperwork.
             </p>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-[1.5rem] border border-[#e8eef5] bg-[#f8fafc] p-5">
-                <FaPhone className="mb-4 text-[#8cc63f]" />
-                <p className="text-sm font-semibold text-[#0b1f52]">
-                  Direct support
-                </p>
-                <p className="mt-2 text-sm leading-6 text-[#61708a]">
-                  Speak with our sales team about projects and site visits.
-                </p>
-              </div>
-
-              <div className="rounded-[1.5rem] border border-[#e8eef5] bg-[#f8fafc] p-5">
-                <FaEnvelope className="mb-4 text-[#8cc63f]" />
-                <p className="text-sm font-semibold text-[#0b1f52]">
-                  Clear guidance
-                </p>
-                <p className="mt-2 text-sm leading-6 text-[#61708a]">
-                  Get help with pricing, payments, and documentation.
-                </p>
-              </div>
-            </div>
           </div>
 
-          {/* FORM */}
-          <form
-            onSubmit={handleSubmit}
-            className="rounded-[2rem] border border-[#e8eef5] bg-[#f8fafc] p-6 shadow-[0_18px_50px_rgba(11,31,82,0.08)] sm:p-8"
-          >
-            <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#8cc63f]/15 text-[#4c7d16]">
-              <FaUser />
-            </div>
-
-            <h3 className="text-2xl font-semibold tracking-tight text-[#0b1f52]">
-              Request contact
-            </h3>
-
-            <p className="mt-2 text-sm leading-6 text-[#61708a]">
-              Fill in your details and we’ll reach out as soon as possible.
-            </p>
-
-            <div className="mt-7 grid gap-4">
-              <label>
-                <span className="mb-2 block text-sm font-semibold text-[#0b1f52]">
-                  Name *
+          <ul className="relative space-y-3 text-sm">
+            <li>
+              <a
+                href="tel:+254707666000"
+                className="flex items-center gap-3 text-white/85 transition hover:text-[#8cc63f]"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
+                  <FaPhone className="text-[11px]" />
                 </span>
-                <input
-                  required
-                  value={formData.name}
-                  onChange={(event) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      name: event.target.value,
-                    }))
-                  }
-                  placeholder="Enter your name"
-                  className="w-full rounded-2xl border border-[#e8eef5] bg-white px-4 py-3 text-sm outline-none transition focus:border-[#7ab62f]"
-                />
-              </label>
-
-              <label>
-                <span className="mb-2 block text-sm font-semibold text-[#0b1f52]">
-                  Email *
+                +254 707 666 000
+              </a>
+            </li>
+            <li>
+              <a
+                href="mailto:info@hyssopproperties.com"
+                className="flex items-center gap-3 text-white/85 transition hover:text-[#8cc63f]"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
+                  <FaEnvelope className="text-[11px]" />
                 </span>
-                <input
-                  required
-                  type="email"
-                  value={formData.email}
-                  onChange={(event) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      email: event.target.value,
-                    }))
-                  }
-                  placeholder="Enter your email"
-                  className="w-full rounded-2xl border border-[#e8eef5] bg-white px-4 py-3 text-sm outline-none transition focus:border-[#7ab62f]"
-                />
-              </label>
-
-              <label>
-                <span className="mb-2 block text-sm font-semibold text-[#0b1f52]">
-                  Phone number{" "}
-                  <span className="font-normal text-[#61708a]">(optional)</span>
-                </span>
-                <input
-                  value={formData.phone}
-                  onChange={(event) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      phone: event.target.value,
-                    }))
-                  }
-                  placeholder="Enter your phone number"
-                  className="w-full rounded-2xl border border-[#e8eef5] bg-white px-4 py-3 text-sm outline-none transition focus:border-[#7ab62f]"
-                />
-              </label>
-
-              <label>
-                <span className="mb-2 block text-sm font-semibold text-[#0b1f52]">
-                  Message{" "}
-                  <span className="font-normal text-[#61708a]">(optional)</span>
-                </span>
-                <textarea
-                  value={formData.message}
-                  onChange={(event) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      message: event.target.value,
-                    }))
-                  }
-                  placeholder="Tell us what you’d like help with"
-                  rows={4}
-                  className="w-full resize-none rounded-2xl border border-[#e8eef5] bg-white px-4 py-3 text-sm outline-none transition focus:border-[#7ab62f]"
-                />
-              </label>
-            </div>
-
-            <button
-              type="submit"
-              className="mt-6 w-full rounded-full bg-[#7ab62f] px-7 py-3.5 font-semibold text-[#0b1f52] transition hover:scale-[1.02] hover:bg-[#8cc63f]"
-            >
-              Request to be contacted
-            </button>
-
-            <p className="mt-4 text-center text-xs leading-5 text-[#61708a]">
-              Your request opens in WhatsApp so our team can respond directly.
-            </p>
-          </form>
+                info@hyssopproperties.com
+              </a>
+            </li>
+          </ul>
         </div>
+
+        {/* FORM */}
+        <form onSubmit={handleSubmit} className="px-7 py-8 sm:px-9 sm:py-10">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label>
+              <span className={labelClass}>Name *</span>
+              <input
+                required
+                value={formData.name}
+                onChange={(event) => update("name", event.target.value)}
+                placeholder="Your name"
+                autoComplete="name"
+                className={inputClass}
+              />
+            </label>
+
+            <label>
+              <span className={labelClass}>Email *</span>
+              <input
+                required
+                type="email"
+                value={formData.email}
+                onChange={(event) => update("email", event.target.value)}
+                placeholder="you@example.com"
+                autoComplete="email"
+                className={inputClass}
+              />
+            </label>
+
+            <label className="sm:col-span-2">
+              <span className={labelClass}>Phone number{optional}</span>
+              <input
+                type="tel"
+                value={formData.phone}
+                onChange={(event) => update("phone", event.target.value)}
+                placeholder="+254 7XX XXX XXX"
+                autoComplete="tel"
+                className={inputClass}
+              />
+            </label>
+
+            <label className="sm:col-span-2">
+              <span className={labelClass}>Message{optional}</span>
+              <textarea
+                value={formData.message}
+                onChange={(event) => update("message", event.target.value)}
+                placeholder="Which project or area are you interested in?"
+                rows={3}
+                className={`${inputClass} resize-none`}
+              />
+            </label>
+          </div>
+
+          <button
+            type="submit"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#7ab62f] px-7 py-3 text-sm font-bold text-[#0b1f52] transition hover:bg-[#8cc63f]"
+          >
+            <FaWhatsapp className="text-base" />
+            Request to be contacted
+          </button>
+
+          <p className="mt-3 text-center text-[11px] leading-5 text-[#8a96a8]">
+            Your request opens in WhatsApp so our team can reply directly.
+          </p>
+        </form>
       </div>
     </section>
   );

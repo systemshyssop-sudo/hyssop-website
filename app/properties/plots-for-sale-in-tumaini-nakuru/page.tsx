@@ -57,8 +57,8 @@ Name: ${formData.name}
 Phone: ${formData.phone}
 Preferred Day: ${formData.preferredDay || "Not specified"}
 Project of Interest: ${projectName}
-Price: KSh 999,000
-Payment Plan: Installments from KSh 25,000 per month
+Price: KSh 1,200,000
+Payment Plan: KSh 500,000 deposit, KSh 700,000 balance within 3 months
 Message: ${
       formData.message ||
       "I would like more information and site visit assistance."
@@ -90,7 +90,7 @@ Message: ${
             </p>
 
             <h1 className="max-w-md text-3xl font-bold leading-tight text-white">
-              Gated 50 x 100 plots near Nakuru CBD
+              Gated 50x100 Plots for Sale in Nakuru – Tumaini Estate
             </h1>
 
             {/* PRIMARY MOBILE OFFER */}
@@ -101,21 +101,21 @@ Message: ${
                 </p>
 
                 <p className="mt-1 text-2xl font-bold text-white">
-                  KSh 999,000
+                  KSh 1,200,000
                 </p>
               </div>
 
               <div className="min-w-[112px] rounded-xl bg-[#8cc63f] px-3 py-2.5 text-center text-[#0b1f52]">
                 <p className="text-[8px] font-black uppercase tracking-[0.13em]">
-                  Installments
+                  Deposit
                 </p>
 
                 <p className="mt-0.5 text-xl font-black">
-                  25K
+                  500K
                 </p>
 
                 <p className="text-[9px] font-bold">
-                  per month
+                  balance in 3 months
                 </p>
               </div>
             </div>
@@ -178,7 +178,7 @@ Message: ${
                 textShadow: "0 4px 24px rgba(0,0,0,0.7)",
               }}
             >
-              Gated 50 x 100 plots near Nakuru CBD
+              Gated 50x100 Plots for Sale in Nakuru – Tumaini Estate
             </h1>
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -188,17 +188,17 @@ Message: ${
                 </p>
 
                 <p className="mt-1 text-xl font-bold text-white">
-                  KSh 999,000
+                  KSh 1,200,000
                 </p>
               </div>
 
               <div className="rounded-xl bg-[#8cc63f] px-5 py-3 text-[#0b1f52] shadow-[0_12px_30px_rgba(0,0,0,0.16)]">
                 <p className="text-[9px] font-black uppercase tracking-[0.16em]">
-                  Flexible Installments
+                  Payment Plan
                 </p>
 
                 <p className="mt-1 text-lg font-black">
-                  From KSh 25,000 / month
+                  KSh 500K deposit, balance in 3 months
                 </p>
               </div>
             </div>
@@ -223,10 +223,13 @@ Message: ${
                 </h2>
 
                 <p className="mt-5 max-w-3xl text-base leading-8 text-gray-600">
-                  Tumaini Estate is a near-urban gated project for buyers who
-                  want a quiet place to build, invest, or secure land close to
-                  town. The estate offers 50 x 100 plots with ready title deeds,
-                  guided ownership support, and convenient access to Nakuru CBD.
+                  Tumaini Estate gives you a gated 50x100 plot in Nakuru with
+                  ready title deeds, water and electricity, graded internal roads
+                  and beaconed boundaries. It is on the Nakuru–Njoro corridor,
+                  minutes from the CBD, and houses are already going up, so you
+                  buy into a neighbourhood that is being lived in. At KSh
+                  1,200,000, you pay KSh 500,000 deposit and clear the KSh
+                  700,000 balance within 3 months.
                 </p>
               </div>
 
@@ -238,17 +241,17 @@ Message: ${
                   </p>
 
                   <p className="mt-1 text-lg font-bold text-[#0b1f52]">
-                    KSh 999,000
+                    KSh 1,200,000
                   </p>
                 </div>
 
                 <div className="rounded-[16px] border border-[#cfe3ad] bg-[#f0f8e4] px-4 py-4">
                   <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#5c9629]">
-                    Installments
+                    Deposit
                   </p>
 
                   <p className="mt-1 text-lg font-bold text-[#0b1f52]">
-                    From KSh 25K/month
+                    KSh 500K, then 3 months
                   </p>
                 </div>
               </div>
@@ -296,8 +299,8 @@ Message: ${
           />
 
           <InfoCard
-            title="Accessible Ownership"
-            text="Flexible monthly installments make it easier to secure a plot while planning your ownership journey."
+            title="Clear Payment Plan"
+            text="Pay KSh 500,000 deposit and clear the KSh 700,000 balance within 3 months."
             accent
           />
         </div>
@@ -329,8 +332,8 @@ Message: ${
             <p className="mt-5 text-base leading-8 text-gray-600">
               The project sits within a high-demand residential corridor near
               Tumaini Resort, RVIST College, and the Nakuru–Njoro route. Ready
-              title deeds and a flexible payment structure give buyers a clear,
-              practical path to ownership.
+              title deeds, water and electricity on site, and a short 3-month
+              payment plan give buyers a clear, practical path to ownership.
             </p>
           </div>
 
@@ -381,11 +384,11 @@ Message: ${
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <FeatureCard text="Premium gated community concept" />
-            <FeatureCard text="Approximately 10 minutes from Nakuru CBD" />
-            <FeatureCard text="Near Tumaini Resort and RVIST College" />
+            <FeatureCard text="Water and electricity available on site" />
+            <FeatureCard text="Graded internal roads and beaconed plots" />
             <FeatureCard text="Accessible through the Nakuru–Njoro corridor" />
             <FeatureCard text="50 x 100 plots with ready title deeds" />
-            <FeatureCard text="Flexible installments from KSh 25,000/month" accent />
+            <FeatureCard text="KSh 500,000 deposit, balance within 3 months" accent />
           </div>
         </div>
       </section>
@@ -415,11 +418,11 @@ Message: ${
 
             <div className="mt-6 flex flex-wrap gap-2">
               <span className="rounded-full border border-[#dfe6ed] bg-white px-4 py-2 text-xs font-semibold text-[#0b1f52]">
-                KSh 999,000
+                KSh 1,200,000
               </span>
 
               <span className="rounded-full border border-[#cfe3ad] bg-[#f0f8e4] px-4 py-2 text-xs font-bold text-[#4f8d25]">
-                From KSh 25,000/month
+                KSh 500K deposit, 3 months
               </span>
 
               <span className="rounded-full border border-[#dfe6ed] bg-white px-4 py-2 text-xs font-semibold text-[#0b1f52]">

@@ -54,6 +54,8 @@ Name: ${formData.name}
 Phone: ${formData.phone}
 Preferred Day: ${formData.preferredDay || "Not specified"}
 Project of Interest: ${projectName}
+Price: KSh 899,000
+Payment Plan: KSh 200,000 deposit, KSh 699,000 balance within 3 months
 Message: ${
       formData.message ||
       "I would like more information and site visit assistance."
@@ -79,7 +81,7 @@ Message: ${
             </div>
 
             <h1 className="text-3xl font-bold leading-tight text-white">
-              50 x 100 residential plots in Kitengela
+              50x100 Freehold Plots for Sale in Kitengela – Lush 4
             </h1>
 
             <p className="mt-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#8cc63f]">
@@ -152,7 +154,7 @@ Message: ${
                 textShadow: "0 4px 24px rgba(0,0,0,0.7)",
               }}
             >
-              50 x 100 residential plots in Kitengela
+              50x100 Freehold Plots for Sale in Kitengela – Lush 4
             </h1>
 
             <p
@@ -184,22 +186,27 @@ Message: ${
                 Starting Price
               </p>
               <p className="text-4xl font-bold">KSh 899,000</p>
-              <p className="mt-1 text-sm text-white/75">Per 50 x 100 plot</p>
+              <p className="mt-1 text-sm text-white/75">
+                Per 50 x 100 plot · KSh 200,000 deposit, balance within 3 months
+              </p>
             </div>
 
             <p className="mt-6 text-base leading-8 text-gray-600">
-              Lush 4 offers affordable residential plots in Kitengela for buyers
-              who want land near Nairobi without stretching to city prices. The
-              project is designed for people planning to build gradually, settle
-              in a growing neighbourhood, or hold a 50 x 100 plot as a long-term
-              residential land investment.
+              Lush 4 offers ready freehold title deeds on 50x100 plots 10
+              minutes from Kitengela Town, next to Tangaza University and within
+              Nairobi’s commuter belt via Namanga Road and Mombasa Road. Water
+              and electricity are available on site, road access is in place
+              and a paved road is nearby. Earlier phases are sold out and buyers
+              are already living there, so you can build gradually or rent out.
+              At KSh 899,000, you pay KSh 200,000 deposit and KSh 699,000 within
+              3 months.
             </p>
 
             <div className="mt-7 grid grid-cols-2 gap-3">
               <Fact label="Plot Size" value="50 x 100" />
               <Fact label="Location" value="Kitengela" />
               <Fact label="Distance" value="10 mins to town" />
-              <Fact label="Deposit" value="From KSh 150K" />
+              <Fact label="Deposit" value="KSh 200,000" />
             </div>
 
             <div className="mt-8 flex flex-wrap gap-4">
@@ -234,7 +241,7 @@ Message: ${
           />
           <InfoCard
             title="Ownership Confidence"
-            text="50 x 100 plots with ready title deeds, flexible installment options, clean documentation, and practical build-ready access."
+            text="50 x 100 plots with ready freehold title deeds, water and electricity on site, and road access in place."
           />
         </div>
       </section>
@@ -263,8 +270,8 @@ Message: ${
 
             <p className="mt-4 text-base leading-8 text-gray-600">
               For buyers comparing plots for sale in Kitengela, Lush 4 offers a
-              useful balance of price, location, documentation, and flexible
-              payment terms. It is suitable for first-time land buyers, young
+              useful balance of price, location, documentation, and a clear
+              3-month payment plan. It is suitable for first-time land buyers, young
               families planning ahead, and investors looking for residential land
               near Nairobi with long-term demand.
             </p>
@@ -314,11 +321,11 @@ Message: ${
 
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             <FeatureCard text="50 x 100 plots in a growing Kitengela neighbourhood" />
-            <FeatureCard text="Road access already in place" />
-            <FeatureCard text="Ideal for immediate construction or future settlement" />
-            <FeatureCard text="Flexible installment plans for easier entry" />
-            <FeatureCard text="Clean documentation for lower-risk acquisition" />
-            <FeatureCard text="Ready title deeds for confident ownership" />
+            <FeatureCard text="Next to Tangaza University, 10 minutes from Kitengela Town" />
+            <FeatureCard text="Water and electricity available on site" />
+            <FeatureCard text="Road access in place, paved road nearby" />
+            <FeatureCard text="KSh 200,000 deposit, KSh 699,000 balance within 3 months" />
+            <FeatureCard text="Ready freehold title deeds" />
           </div>
         </div>
       </section>
