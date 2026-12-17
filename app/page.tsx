@@ -807,7 +807,7 @@ const foundationHighlights = [
   },
   {
     title: "Heha Na Title",
-    text: "A Malindi plot, a house design, funding support and a title deed for the Heha Movers.",
+    text: "A Kangundo Road plot, a house design, funding support and a title deed for the Heha Movers.",
   },
   {
     title: "Dimba Na Hyssop",

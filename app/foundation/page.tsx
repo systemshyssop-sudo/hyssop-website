@@ -71,7 +71,7 @@ const activities: Activity[] = [
       <>
         We visited the Heha Movers, content creators from Kibera, to see how hard they
         work on their content. Then we made them our newest property owners: a
-        quarter-acre plot in Malindi, a house design, funding support and their title
+        quarter-acre plot on Kangundo Road, a house design, funding support and their title
         deed, handed over under the Hyssop tent with a model house on display. A big
         thank you to Naf Mwangi (CEO) and Nicki Big Fish.
       </>

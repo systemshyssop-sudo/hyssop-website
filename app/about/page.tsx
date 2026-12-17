@@ -178,7 +178,7 @@ const initiatives: Initiative[] = [
     icon: FaHouseChimney,
     title: "Heha Na Title",
     meta: "With the NAFMWANGI Foundation",
-    text: "A quarter-acre plot in Malindi, a house design, funding support and a title for Heha Movers.",
+    text: "A quarter-acre plot on Kangundo Road, a house design, funding support and a title for Heha Movers.",
   },
   {
     icon: FaFutbol,
