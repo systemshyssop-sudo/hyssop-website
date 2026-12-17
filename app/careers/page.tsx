@@ -11,8 +11,6 @@ import {
 import Navbar from "@/components/navbar";
 import ContactRequestForm from "@/components/ContactRequestForm";
 import ContactSection from "@/components/ContactSection";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import ChatbotWidget from "@/components/ChatbotWidget";
 
 /* =========================================================
    CAREERS
@@ -232,8 +230,6 @@ export default function CareersPage() {
 
       <ContactRequestForm />
       <ContactSection />
-      <FloatingWhatsApp />
-      <ChatbotWidget />
     </main>
   );
 }

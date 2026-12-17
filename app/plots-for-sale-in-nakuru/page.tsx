@@ -7,7 +7,7 @@ import Navbar from "@/components/navbar";
 import ContactSection from "@/components/ContactSection";
 
 const projectName = "NCC (Ngata Commercial Centre)";
-const whatsappNumber = "254707666000";
+const whatsappNumber = "254758707050";
 
 const heroSrc = "/hyssop/ncc/1.png";
 const videoSrc = "/hyssop/ncc/video.mp4";

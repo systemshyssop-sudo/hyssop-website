@@ -141,7 +141,7 @@ export default function PlotsForSaleInNakuruPage() {
         </p>
 
         <a
-          href="https://wa.me/254707666000"
+          href="https://wa.me/254758707050"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -151,7 +151,7 @@ export default function PlotsForSaleInNakuruPage() {
         </a>
       </section>
 
-      <ContactSection />
+      <ContactSection whatsappNumber="254758707050" phoneNumber="254758707050" />
     </main>
   );
 }

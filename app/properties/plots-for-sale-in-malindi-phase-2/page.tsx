@@ -4,8 +4,6 @@ import { FormEvent, useEffect, useState } from "react";
 import Image from "next/image";
 import Navbar from "@/components/navbar";
 import ContactSection from "@/components/ContactSection";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import ChatbotWidget from "@/components/ChatbotWidget";
 
 const base = "/hyssop/project/malindi-2";
 
@@ -62,7 +60,7 @@ Message: ${
     }`;
 
     window.open(
-      `https://wa.me/254707666000?text=${encodeURIComponent(text)}`,
+      `https://wa.me/254758555000?text=${encodeURIComponent(text)}`,
       "_blank"
     );
   }
@@ -485,8 +483,6 @@ Message: ${
       </section>
 
       <ContactSection />
-      <FloatingWhatsApp />
-      <ChatbotWidget />
 
       {videoOpen && (
         <div

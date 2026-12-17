@@ -102,7 +102,7 @@ export default function PlotsForSaleInKitengelaPage() {
         </p>
 
         <a
-          href="https://wa.me/254707666000"
+          href="https://wa.me/254758555000"
           target="_blank"
           rel="noopener noreferrer"
         >

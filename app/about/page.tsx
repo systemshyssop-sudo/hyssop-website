@@ -23,8 +23,6 @@ import {
 import Navbar from "@/components/navbar";
 import ContactRequestForm from "@/components/ContactRequestForm";
 import ContactSection from "@/components/ContactSection";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import ChatbotWidget from "@/components/ChatbotWidget";
 import CountUp from "./CountUp";
 
 /* =========================================================
@@ -66,7 +64,7 @@ const aboutJsonLd = {
     "@type": "RealEstateAgent",
     name: "Hyssop Properties",
     url: siteUrl,
-    telephone: "+254707666000",
+    telephone: "+254758555000",
     areaServed: "Kenya",
     founder: {
       "@type": "Person",
@@ -76,7 +74,7 @@ const aboutJsonLd = {
   },
 };
 
-const WHATSAPP = "254707666000";
+const WHATSAPP = "254758555000";
 
 const stats = [
   { value: 18, suffix: "+", label: "Projects" },
@@ -210,8 +208,6 @@ export default function AboutPage() {
       <div id="contact">
         <ContactSection />
       </div>
-      <FloatingWhatsApp />
-      <ChatbotWidget />
     </main>
   );
 }

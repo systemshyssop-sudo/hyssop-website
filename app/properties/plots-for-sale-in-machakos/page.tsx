@@ -5,8 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/navbar";
 import ContactSection from "@/components/ContactSection";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import ChatbotWidget from "@/components/ChatbotWidget";
 
 /* =========================================================
    KONZA RIDGE – KONZA
@@ -68,7 +66,7 @@ Message: ${
     }`;
 
     window.open(
-      `https://wa.me/254707666000?text=${encodeURIComponent(text)}`,
+      `https://wa.me/254758555000?text=${encodeURIComponent(text)}`,
       "_blank"
     );
   }
@@ -355,10 +353,10 @@ Message: ${
             <p className="mt-4 text-sm text-gray-500">
               Prefer to call? Reach us on{" "}
               <a
-                href="tel:+254707666000"
+                href="tel:+254758555000"
                 className="font-semibold text-[#0b1f52] underline underline-offset-4"
               >
-                +254 707 666 000
+                +254 758 555 000
               </a>
               . Looking at other areas?{" "}
               <Link
@@ -502,8 +500,6 @@ Message: ${
       </section>
 
       <ContactSection />
-      <FloatingWhatsApp />
-      <ChatbotWidget />
 
       {videoOpen && (
         <div

@@ -32,7 +32,7 @@ Message: ${
     }`;
 
     window.open(
-      `https://wa.me/254707666000?text=${encodeURIComponent(text)}`,
+      `https://wa.me/254758555000?text=${encodeURIComponent(text)}`,
       "_blank"
     );
   }
@@ -72,13 +72,13 @@ Message: ${
           <ul className="relative space-y-3 text-sm">
             <li>
               <a
-                href="tel:+254707666000"
+                href="tel:+254758555000"
                 className="flex items-center gap-3 text-white/85 transition hover:text-[#8cc63f]"
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
                   <FaPhone className="text-[11px]" />
                 </span>
-                +254 707 666 000
+                +254 758 555 000
               </a>
             </li>
             <li>

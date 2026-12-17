@@ -17,9 +17,14 @@ type Reply = {
 };
 
 const WHATSAPP_URL =
-  "https://wa.me/254707666000?text=Hello%20Hyssop%20Properties%2C%20I%20need%20assistance.";
+  "https://wa.me/254758555000?text=Hello%20Hyssop%20Properties%2C%20I%20need%20assistance.";
 
-const PHONE = "+254 707 666 000";
+const PHONE = "+254 758 555 000";
+/* Nakuru projects (Elementaita, Tumaini, NCC, Bahati) use the Nakuru office. */
+const NAKURU_PHONE = "+254 758 707 050";
+const NAKURU_WHATSAPP_URL =
+  "https://wa.me/254758707050?text=Hello%20Hyssop%20Properties%2C%20I%20need%20assistance.";
+const NAKURU_KEYS = ["elementaita", "tumaini", "ncc", "bahati"];
 const WA_NUDGE = "Tap “Continue on WhatsApp” to book a site visit.";
 
 /* ---------------------------------------------------------
@@ -56,7 +61,7 @@ const PROJECTS: Project[] = [
     where:
       "at Kikopey, between Gilgil and Nakuru town, 2 minutes from the Nairobi–Nakuru highway. The land touches Lake Elementaita, near the Sleeping Warrior, and is a 5-minute drive to Heaven’s Gate (Prayer Mountain)",
     title: "Our team will confirm the title status for Elementaita Estate on WhatsApp or a call.",
-    visit: "Book your Elementaita site visit on WhatsApp or call " + PHONE + ".",
+    visit: "Book your Elementaita site visit on WhatsApp or call " + NAKURU_PHONE + ".",
     link: "/properties/plots-for-sale-in-elementaita-nakuru",
     summary:
       "Elementaita Estate offers 50 x 100 plots at Kikopey, touching Lake Elementaita and near the Sleeping Warrior, at KSh 1,500,000. You pay KSh 300,000 deposit and the balance within 1 year. It is between Gilgil and Nakuru town, 2 minutes from the Nairobi–Nakuru highway, and a 5-minute drive to Heaven’s Gate (Prayer Mountain). " + WA_NUDGE,
@@ -71,7 +76,7 @@ const PROJECTS: Project[] = [
     balance: "the KSh 700,000 balance within 3 months",
     where: "on the Nakuru–Njoro corridor, minutes from Nakuru CBD, in a gated estate with graded internal roads",
     title: "Tumaini Estate has ready title deeds.",
-    visit: "Book your Tumaini site visit on WhatsApp or call " + PHONE + ".",
+    visit: "Book your Tumaini site visit on WhatsApp or call " + NAKURU_PHONE + ".",
     link: "/properties/plots-for-sale-in-tumaini-nakuru",
     summary:
       "Tumaini Estate offers gated 50 x 100 plots in Nakuru at KSh 1,200,000. You pay KSh 500,000 deposit and the KSh 700,000 balance within 3 months. It is on the Nakuru–Njoro corridor, minutes from the CBD, with ready title deeds, water and electricity, graded internal roads, and beaconed plots. " + WA_NUDGE,
@@ -86,7 +91,7 @@ const PROJECTS: Project[] = [
     balance: "the KSh 1,500,000 balance within 3 months",
     where: "in Ngata, at the gateway to Nakuru, a short drive from the CBD and close to the Nakuru–Eldoret Highway",
     title: "NCC has ready title deeds.",
-    visit: "Site visits to NCC are free. Book yours on WhatsApp or call " + PHONE + ".",
+    visit: "Site visits to NCC are free. Book yours on WhatsApp or call " + NAKURU_PHONE + ".",
     link: "/plots-for-sale-in-nakuru",
     summary:
       "NCC (Ngata Commercial Centre) offers 50 x 100 commercial and residential plots in Ngata, Nakuru, at KSh 2,000,000. You pay KSh 500,000 deposit and the KSh 1,500,000 balance within 3 months. It is a short drive from the CBD, close to the Nakuru–Eldoret Highway, with ready title deeds, water and electricity. " + WA_NUDGE,
@@ -101,7 +106,7 @@ const PROJECTS: Project[] = [
     balance: "the KSh 299,000 balance within 6 months",
     where: "about 3 km past Bahati Police Station, 20 to 25 minutes from Nakuru CBD",
     title: "Bahati Greens has ready title deeds.",
-    visit: "Site visits to Bahati Greens are free every day. Book on WhatsApp or call " + PHONE + ".",
+    visit: "Site visits to Bahati Greens are free every day. Book on WhatsApp or call " + NAKURU_PHONE + ".",
     link: "/properties/plots-for-sale-in-bahati-nakuru",
     summary:
       "Bahati Greens in Nakuru offers 50 x 100 plots at KSh 449,000. You pay KSh 150,000 deposit and the KSh 299,000 balance within 6 months. It is about 3 km past Bahati Police Station, 20 to 25 minutes from Nakuru CBD, with ready title deeds, water and electricity. Site visits are free every day.",
@@ -400,7 +405,7 @@ function getBotResponse(input: string, lastProject: string | null): Reply {
   /* Site visits, utilities, payments */
   if (includesAny(text, ASKS.visit)) {
     return {
-      text: "Site visits are free. Malindi Phase Two runs visits every Friday and Bahati Greens any day; for Elementaita, Tumaini, NCC, Konza and Kitengela we arrange a day that suits you. Tell us the project and date on WhatsApp or call " + PHONE + ".",
+      text: "Site visits are free. Malindi Phase Two runs visits every Friday and Bahati Greens any day; for Elementaita, Tumaini, NCC, Konza and Kitengela we arrange a day that suits you. Tell us the project and date on WhatsApp or call " + PHONE + " (Nakuru projects: " + NAKURU_PHONE + ").",
     };
   }
 
@@ -497,7 +502,7 @@ function getBotResponse(input: string, lastProject: string | null): Reply {
   }
 
   if (includesAny(text, ["contact", "call", "phone", "whatsapp", "speak", "number", "talk", "agent", "human", "email"])) {
-    return { text: "You can reach Hyssop on WhatsApp or call " + PHONE + ". Tap “Continue on WhatsApp” below." };
+    return { text: "You can reach Hyssop on WhatsApp or call " + PHONE + ". For our Nakuru projects (Elementaita, Tumaini, NCC, Bahati), call the Nakuru office on " + NAKURU_PHONE + ". Tap “Continue on WhatsApp” below." };
   }
 
   return {
@@ -670,7 +675,11 @@ export default function ChatbotWidget() {
               </div>
 
               <a
-                href={WHATSAPP_URL}
+                href={
+                  lastProject.current && NAKURU_KEYS.includes(lastProject.current)
+                    ? NAKURU_WHATSAPP_URL
+                    : WHATSAPP_URL
+                }
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-3 block rounded-full bg-[#25D366] px-4 py-2 text-center text-sm font-semibold text-white"

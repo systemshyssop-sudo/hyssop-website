@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import ContactRequestForm from "@/components/ContactRequestForm";
 import ContactSection from "@/components/ContactSection";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import ChatbotWidget from "@/components/ChatbotWidget";
 import Navbar from "@/components/navbar";
 
 /* =========================================================
@@ -468,8 +466,6 @@ export default function AwardsPage() {
       {/* SHARED CONTACT BLOCK (same as homepage) */}
       <ContactRequestForm />
       <ContactSection />
-      <FloatingWhatsApp />
-      <ChatbotWidget />
     </main>
   );
 }

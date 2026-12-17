@@ -5,8 +5,6 @@ import Navbar from "@/components/navbar";
 import GoogleReviewsSection from "@/components/GoogleReviewsSection";
 import ContactRequestForm from "@/components/ContactRequestForm";
 import ContactSection from "@/components/ContactSection";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import ChatbotWidget from "@/components/ChatbotWidget";
 import { ClientVideos, OwnershipGallery } from "./TestimonialsClient";
 
 /* =========================================================
@@ -108,7 +106,7 @@ export default function TestimonialsPage() {
               View properties
             </Link>
             <a
-              href="https://wa.me/254707666000?text=Hello%20Hyssop%20Properties%2C%20I%20would%20like%20to%20book%20a%20site%20visit."
+              href="https://wa.me/254758555000?text=Hello%20Hyssop%20Properties%2C%20I%20would%20like%20to%20book%20a%20site%20visit."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full border border-white/40 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white hover:text-[#0b1f52]"
@@ -121,8 +119,6 @@ export default function TestimonialsPage() {
 
       <ContactRequestForm />
       <ContactSection />
-      <FloatingWhatsApp />
-      <ChatbotWidget />
     </main>
   );
 }

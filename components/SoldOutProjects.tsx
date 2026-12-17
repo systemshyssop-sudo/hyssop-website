@@ -86,7 +86,7 @@ export const soldOutProjects: SoldOutProject[] = [
   },
 ];
 
-const WHATSAPP = "254707666000";
+const WHATSAPP = "254758555000";
 
 function waitlistLink(title: string) {
   const text = `Hello Hyssop Properties, ${title} is sold out. Please add me to the waitlist and let me know about similar projects.`;

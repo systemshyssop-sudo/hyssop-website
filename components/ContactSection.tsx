@@ -13,8 +13,8 @@ import {
 } from "react-icons/fa6";
 
 export default function ContactSection({
-  whatsappNumber = "254707666000",
-  phoneNumber = "254707666000",
+  whatsappNumber = "254758555000",
+  phoneNumber = "254758555000",
 }: {
   whatsappNumber?: string;
   phoneNumber?: string;
@@ -44,8 +44,8 @@ export default function ContactSection({
     {
       title: "Nairobi HQ",
       address: "Hyssop Center, Ridgeways",
-      phone: "+254 707 666 000",
-      href: "tel:+254707666000",
+      phone: "+254 758 555 000",
+      href: "tel:+254758555000",
     },
     {
       title: "Nakuru Office",

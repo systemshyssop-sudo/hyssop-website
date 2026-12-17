@@ -13,7 +13,9 @@ import {
 
 type Filter = "all" | Region | "under-500k";
 
-const WHATSAPP = "254707666000";
+const WHATSAPP = "254758555000";
+/* Nakuru projects use the Nakuru office number. */
+const NAKURU_WHATSAPP = "254758707050";
 
 const filterLabels: Record<Filter, string> = {
   all: "All",
@@ -254,10 +256,10 @@ export default function PropertiesExplorer() {
             </a>
 
             <a
-              href="tel:+254707666000"
+              href="tel:+254758555000"
               className="rounded-full border border-white/30 px-7 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
             >
-              Call +254 707 666 000
+              Call +254 758 555 000
             </a>
           </div>
         </div>
@@ -352,7 +354,7 @@ function FeaturedCard({ listing }: { listing: Listing }) {
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <a
-            href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(visitText)}`}
+            href={`https://wa.me/${listing.region === "nakuru" ? NAKURU_WHATSAPP : WHATSAPP}?text=${encodeURIComponent(visitText)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full bg-[#7ab62f] px-6 py-2.5 text-sm font-semibold text-[#0b1f52] transition hover:bg-[#8cc63f]"

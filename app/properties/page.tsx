@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/navbar";
 import ContactSection from "@/components/ContactSection";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import ChatbotWidget from "@/components/ChatbotWidget";
 import PropertiesExplorer from "./PropertiesExplorer";
 import { listings } from "./listings";
 
@@ -59,8 +57,6 @@ export default function PropertiesPage() {
       <PropertiesExplorer />
 
       <ContactSection />
-      <FloatingWhatsApp />
-      <ChatbotWidget />
     </main>
   );
 }

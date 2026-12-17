@@ -43,7 +43,7 @@ const listingJsonLd = {
     seller: {
       "@type": "Organization",
       name: "Hyssop Properties",
-      telephone: "+254707666000",
+      telephone: "+254758555000",
     },
   },
   about: {

@@ -13,13 +13,16 @@ import { listings, regions } from "@/app/properties/listings";
 /* =========================================================
    HOMEPAGE
    Order: hero → stats strip → featured projects → locations →
-   our difference + video → client stories (videos / Google
+   our difference + video → diaspora → Hyssop Foundation (CSR) →
+   client stories (videos / Google
    reviews) → awards → contact.
    Project data comes from app/properties/listings.ts, so prices
    here always match /properties.
 ========================================================== */
 
-const WHATSAPP = "254707666000";
+const WHATSAPP = "254758555000";
+/* Nakuru projects (Elementaita, Tumaini, NCC, Bahati) use the Nakuru office. */
+const NAKURU_WHATSAPP = "254758707050";
 
 type SlideLinkData = { label: string; href: string; external?: boolean };
 
@@ -166,7 +169,7 @@ const heroSlides: HeroSlide[] = [
     line: "From KSh 1.5M · KSh 300K deposit, balance within 1 year.",
     primary: {
       label: "Book a site visit",
-      href: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
+      href: `https://wa.me/${NAKURU_WHATSAPP}?text=${encodeURIComponent(
         "Hello Hyssop Properties, I would like to book a site visit to Elementaita Estate."
       )}`,
       external: true,
@@ -220,6 +223,7 @@ export default function Home() {
       <Locations />
       <OurApproach />
       <DiasporaStrip />
+      <FoundationStrip />
       <Testimonials />
       <GoogleReviewsSection />
       <Awards />
@@ -784,6 +788,91 @@ function DiasporaStrip() {
               Talk to us on WhatsApp →
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* =========================================================
+   HYSSOP FOUNDATION (CSR)
+   Phones: label + heading, then the photo (whole, uncropped),
+   then text, highlights and button. Desktop: photo left.
+========================================================== */
+
+const foundationHighlights = [
+  {
+    title: "Community outreach",
+    text: "Hot meals and donated clothes for families in need.",
+  },
+  {
+    title: "Heha Na Title",
+    text: "A Malindi plot, a house design, funding support and a title deed for the Heha Movers.",
+  },
+  {
+    title: "Dimba Na Hyssop",
+    text: "Football that brings the community together.",
+  },
+  {
+    title: "Partnerships",
+    text: "Njoro Country Club's 125th anniversary golf day, and Diaspora Engagement Kigali with Promitto and AKR.",
+  },
+];
+
+function FoundationPhoto({ className }: { className: string }) {
+  return (
+    <div className={`overflow-hidden rounded-[20px] bg-[#e9edf3] ${className}`}>
+      <Image
+        src="/hyssop/foundation/charity-heha-na-title-02.webp"
+        alt="Hyssop Properties handing over a title deed to the Heha Movers"
+        width={1200}
+        height={1600}
+        sizes="(max-width: 768px) 100vw, 360px"
+        className="h-auto w-full"
+      />
+    </div>
+  );
+}
+
+function FoundationStrip() {
+  return (
+    <section className="px-6 py-6 lg:px-16 lg:py-10">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 rounded-[26px] border border-[#e6ebf2] bg-white p-6 shadow-[0_16px_40px_rgba(11,31,82,0.05)] sm:p-10 md:grid-cols-[minmax(0,340px)_1fr] md:gap-12">
+        <FoundationPhoto className="hidden md:block" />
+
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#4a8c2f]">
+            Hyssop Foundation · CSR
+          </p>
+
+          <h2 className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-[#0b1f52] sm:text-3xl">
+            Giving back to the communities we build in.
+          </h2>
+
+          {/* Phones: photo straight after the heading */}
+          <FoundationPhoto className="mx-auto mt-5 max-w-sm md:hidden" />
+
+          <p className="mt-5 max-w-xl text-[15px] leading-7 text-[#61708a] md:mt-3">
+            Through the Hyssop Foundation, our CSR goes beyond land: meals and clothes
+            for families, a home of their own for young creators, football for the
+            community, and partnerships that bring people together at home and abroad.
+          </p>
+
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {foundationHighlights.map((item) => (
+              <li key={item.title} className="border-l-2 border-[#8cc63f] pl-3">
+                <p className="text-sm font-bold text-[#0b1f52]">{item.title}</p>
+                <p className="mt-0.5 text-[13px] leading-5 text-[#61708a]">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+
+          <Link
+            href="/foundation"
+            className="mt-7 inline-flex items-center justify-center rounded-full bg-[#8cc63f] px-6 py-3 text-sm font-bold text-[#0b1f52] transition hover:bg-[#9bd14f]"
+          >
+            Visit the Hyssop Foundation
+          </Link>
         </div>
       </div>
     </section>
